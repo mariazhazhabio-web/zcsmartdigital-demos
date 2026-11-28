@@ -84,3 +84,4 @@ td .sub{display:block;color:var(--muted);font-size:.8rem}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.previews{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:520px){.kpis{grid-template-columns:1fr}.kpi strong{font-size:1.6rem}.form-actions .btn{width:100%}.head-actions .btn{flex:1 1 auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

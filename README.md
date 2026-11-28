@@ -1,7 +1,32 @@
 # ZC Smart Digital website
 
-The complete source of https://zcsmartdigital.com: home page, service pages, privacy page and the portfolio demos under `demos/`.
-Everything is plain HTML, CSS and JavaScript with no build step.
+The complete source of https://zcsmartdigital.com: home page, eight service pages, privacy page and the portfolio demos
+under `demos/`. Everything is plain, framework-free HTML, CSS and JavaScript with no build step, served as static assets
+by Cloudflare Workers.
+
+## What's inside
+
+| Path | What it is |
+|---|---|
+| `index.html`, `services/`, `privacy.html`, `404.html` | Marketing site: responsive layout, accessible navigation, contact form, video modal, SEO metadata and JSON-LD |
+| `assets/js/site-config.js` | Editable business settings (contact details, booking link, form endpoint, pricing, intro video) |
+| `assets/js/main.js` | Site behaviour: portfolio filters, branded video player, contact form, canvas globe |
+| `demos/real-estate-listing/` | Listing site with filters, property detail and inquiry form; leads saved in `localStorage` |
+| `demos/lead-to-crm/` | Inquiry → contact → deal workflow with de-duplication and simulated email previews |
+| `demos/ai-lead-assistant/` | Chatbot with a Naive Bayes intent classifier and a logistic-regression lead scorer, both trained in the browser |
+| `demos/booking-app/` | Mobile-first booking flow with overlap protection in Philippine time |
+| `demos/northlight-care/` | Healthcare brand concept with a working booking flow and patient, clinician and admin dashboards |
+| `demos/marketing-dashboard/` | Campaign dashboard over a CSV dataset: filters, KPIs, sortable table, filtered CSV download |
+| `demos/social-media-campaign/`, `demos/ai-explainer-video/` | Creative work (SVG/PNG campaign set, captioned video) |
+
+All demos are fictional, use sample data, and never send real messages.
+
+## Quality checks (28 Nov 2026)
+
+- No horizontal scrolling at 320, 375 and 768 px on the home page, a service page, the privacy page and every demo.
+- Scripted accessibility checks pass on every page: `lang`, image `alt` text, form labels, accessible button and link
+  names, one `<h1>`, no skipped heading levels, a `<main>` landmark, no duplicate ids.
+- Security headers in `_headers`: `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, HSTS.
 
 ## Preview locally
 
@@ -33,4 +58,5 @@ To undo a publish, open the worker in the Cloudflare dashboard → Deployments a
 ## Notes
 
 - Cloudflare Web Analytics adds its script to pages automatically. Don't paste it into the HTML, or it loads twice.
-- `assets/video/ZC_Smart_Digital_Introduction.mp4` is referenced by the home page but is not in this folder or on the live site yet.
+- The "Watch Intro" button stays hidden until `introVideo` is set in `assets/js/site-config.js`. Upload the video to `assets/video/` first, then set the path.
+- The contact form needs a delivery service (Web3Forms or Formspree, see `site-config.js`). Until `form.endpoint` is set, submitting opens the visitor's email app with their message already filled in.

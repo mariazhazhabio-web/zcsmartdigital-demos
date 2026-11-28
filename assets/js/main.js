@@ -316,7 +316,11 @@
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
-  $$("[data-open-video]").forEach(function (btn) { btn.addEventListener("click", openModal); });
+  // No intro video configured yet: hide "Watch Intro" instead of opening an empty player.
+  $$("[data-open-video]").forEach(function (btn) {
+    if (!CFG.introVideo) { btn.hidden = true; return; }
+    btn.addEventListener("click", openModal);
+  });
   if (modal) modal.addEventListener("click", function (e) { if (e.target.closest("[data-close-modal]")) closeModal(); });
 
   /* ---------- Contact form ---------- */
@@ -350,9 +354,23 @@
 
       if (!fc.endpoint) {
         var email = (CFG.contact || {}).email;
-        setStatus(email
-          ? "Our online form is being set up. Please email us at " + email + " for now."
-          : "Our online form is not connected yet. Please check back soon.", "error");
+        if (!email) { setStatus("Our online form is not connected yet. Please check back soon.", "error"); return; }
+        // No form service yet: hand the visitor's message to their own email app, so nothing they typed is lost.
+        var lines = [];
+        ["name", "email", "phone", "company", "service", "budget", "message"].forEach(function (k) {
+          if (data[k]) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ": " + String(data[k]).slice(0, 1500));
+        });
+        var href = "mailto:" + email + "?subject=" + encodeURIComponent(fc.subject || "Website inquiry") +
+          "&body=" + encodeURIComponent(lines.join("\n"));
+        setStatus("", "");
+        var a = document.createElement("a");
+        a.href = href;
+        a.textContent = "Send it from your email app";
+        status.appendChild(document.createTextNode("Our online form is still being connected. "));
+        status.appendChild(a);
+        status.appendChild(document.createTextNode(" (your message is already filled in), or write to " + email + "."));
+        status.className = "form-status is-success";
+        window.location.href = href;
         return;
       }
       var payload = Object.assign({}, data, { subject: fc.subject || "Website inquiry", from_name: "ZC Smart Digital website" });
