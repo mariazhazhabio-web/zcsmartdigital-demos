@@ -3,6 +3,9 @@
    Brand: midnight navy · metallic gold · electric blue · white
    ========================================================================= */
 
+/* The hidden attribute must always win over component display rules (e.g. .btn's inline-flex). */
+[hidden] { display: none !important; }
+
 :root {
   --navy-950: #020920;
   --navy-900: #04102b;

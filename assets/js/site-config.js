@@ -60,7 +60,7 @@ window.ZC_CONFIG = {
      Plays in the branded pop-up player when visitors click "Watch Intro".
      Put the file in assets/video/ with exactly this name, or change the path.
      A YouTube/Vimeo link also works. Leave empty to show "Coming soon". */
-  introVideo: "assets/video/ZC_Smart_Digital_Introduction.mp4",
+  introVideo: "", // e.g. "assets/video/ZC_Smart_Digital_Introduction.mp4" once the file is uploaded
   introPoster: "assets/video/intro-poster.jpg",   // cover image shown before playback
 
   /* ---------- Website development pricing ----------

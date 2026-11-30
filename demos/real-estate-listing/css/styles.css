@@ -236,6 +236,17 @@ td select { min-height: 38px; padding: .35rem .5rem; font-size: .9rem; }
   td { border: 0; padding: .4rem .9rem; display: grid; grid-template-columns: 7.5rem 1fr; gap: .5rem; }
   td::before { content: attr(data-label); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: .15rem; }
 }
+/* Smallest phones (320–380px): keep the brand and both nav links on one row without sideways scrolling. */
+@media (max-width: 380px) {
+  .brand__name { font-size: .95rem; }
+  .brand img { width: 30px; height: 30px; }
+  .main-nav { gap: 0; }
+  .main-nav a { padding: .4rem .5rem; font-size: .85rem; }
+}
+/* 320px phones: logo only (the link's aria-label still announces the full name). */
+@media (max-width: 359px) {
+  .brand__name { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
 /* the shared ZC bar above already shows the Portfolio Demo label */
