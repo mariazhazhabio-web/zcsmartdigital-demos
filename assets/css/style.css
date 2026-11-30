@@ -210,7 +210,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%), linear-gradient(to right, transparent 0%, #000 16%, #000 90%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 24%), linear-gradient(to right, transparent 0%, #000 16%, #000 90%, transparent 100%);
-  mask-composite: intersect; }
+  mask-composite: intersect;
+  /* Nudge the figure right so it sits balanced between the globe and the right edge of the page. */
+  transform: translateX(clamp(28px, 3.6vw, 72px)); }
 
 /* Service strip (eight cards, full width below the portrait) */
 .service-strip { grid-area: strip; position: relative; z-index: 4; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(.55rem, .9vw, .95rem); margin: 0; padding-bottom: clamp(1.4rem, 2.4vw, 2rem); }
@@ -584,7 +586,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-title { padding-left: 0; }
   .hero-visual { height: clamp(360px, 92vw, 560px); justify-content: center; margin-top: 1rem; }
   .globe-wrap { width: min(92vw, 520px); right: auto; left: 50%; top: 2%; transform: translateX(-62%); }
-  .hero-portrait { width: auto; height: 100%; max-height: none; margin-right: -4vw; margin-left: auto; }
+  .hero-portrait { width: auto; height: 100%; max-height: none; margin-right: -4vw; margin-left: auto; transform: translateX(min(7vw, 28px)); }
   .service-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: -1rem; }
   .about-grid, .contact-grid, .book-card, .page-hero-grid, .two-col { grid-template-columns: 1fr; }
   .page-hero-icon { display: none; }
