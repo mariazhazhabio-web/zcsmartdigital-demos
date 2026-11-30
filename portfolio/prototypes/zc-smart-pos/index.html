@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZC Smart POS · Interactive Design Prototype</title>
+<meta name="description" content="Interactive design-concept prototype of ZC Smart POS by Maria Zha-Zha C. Bio. Sample data only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234338CA'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#F8FAFC;--surface:#fff;--subtle:#F1F5F9;--text:#0F172A;--muted:#475569;--border:#E2E8F0;--brand:#4338CA;--brand-h:#3730A3;--accent:#0F766E;--ok:#15803D;--warn:#B45309;--err:#B91C1C;--info:#1D4ED8;--r:10px;--focus:0 0 0 3px #A5B4FC}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}body{font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 12px;border-radius:8px;z-index:10}.skip:focus{left:8px}
+.banner{background:#EEF2FF;color:#312E81;font-size:13px;padding:8px 16px;text-align:center;border-bottom:1px solid #C7D2FE}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:calc(100vh - 37px)}
+aside{background:#0F172A;color:#E2E8F0;padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:#fff}.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366F1,#14B8A6);display:inline-block}
+nav ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+nav button{width:100%;text-align:left;background:none;border:0;color:#CBD5E1;padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+nav button:hover{background:#1E293B;color:#fff}nav button[aria-current="page"]{background:#312E81;color:#fff}
+nav button[disabled]{opacity:.45;cursor:not-allowed}nav small{font-size:11px;color:#94A3B8}
+.ctx{display:grid;gap:10px;margin-top:auto;font-size:13px}.ctx label{display:grid;gap:4px;color:#94A3B8}
+.ctx select{background:#1E293B;border:1px solid #334155;border-radius:8px;padding:8px;color:#fff;min-height:40px}
+main{padding:24px;min-width:0}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--r);padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand-h)}.btn.sec{background:#fff;color:var(--text);border-color:var(--border)}.btn.sec:hover{background:var(--subtle)}
+.btn.danger{background:var(--err)}.btn[disabled]{background:var(--subtle);color:#94A3B8;border-color:var(--border);cursor:not-allowed}
+.btn.block{width:100%}
+.sell{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.input{border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;min-height:44px;background:#fff;width:100%}
+.input[aria-invalid="true"]{border-color:var(--err)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.prod{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:left;cursor:pointer;display:grid;gap:6px;min-height:118px}
+.prod:hover{border-color:var(--brand)}.prod .sw{height:38px;border-radius:8px}
+.prod b{font-size:14px}.prod span{color:var(--muted);font-size:13px}
+.prod[disabled]{opacity:.55;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;background:var(--subtle)}
+.b-ok{color:var(--ok)}.b-warn{color:var(--warn)}.b-err{color:var(--err)}.b-info{color:var(--info)}.b-n{color:var(--muted)}
+.cart{position:sticky;top:16px;display:grid;gap:12px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:8px}.qty button{border:0;background:none;width:36px;height:36px;cursor:pointer}
+.tot{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px}.tot .big{font-size:20px;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;border:1px dashed var(--border);border-radius:12px}
+.empty strong{display:block;color:var(--text);margin-bottom:4px}
+.alert{border:1px solid;border-left-width:4px;border-radius:10px;padding:10px 14px;background:#fff;font-size:14px}
+.alert.err{border-color:var(--err)}.alert.ok{border-color:var(--ok)}.alert.warn{border-color:var(--warn)}.alert.info{border-color:var(--info)}
+.alert b{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}th{color:var(--muted);font-weight:600;font-size:13px;background:var(--subtle)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.kpi b{display:block;font-size:24px}.kpi span{color:var(--muted);font-size:13px}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+dialog{border:0;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(15,23,42,.3)}
+dialog::backdrop{background:rgba(15,23,42,.5)}.dlg{padding:20px;display:grid;gap:14px}
+.field{display:grid;gap:6px}.field label{font-weight:600;font-size:14px}.help{font-size:13px;color:var(--muted)}.errtxt{font-size:13px;color:var(--err);font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg label{border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;cursor:pointer;min-height:44px}
+.seg input{position:absolute;opacity:0}.seg input:checked+span{color:var(--brand);font-weight:700}.seg label:has(input:checked){border-color:var(--brand);background:#EEF2FF}
+.skel{background:linear-gradient(90deg,#E2E8F0,#F1F5F9,#E2E8F0);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:12px;height:118px}
+@keyframes sh{to{background-position:-200% 0}}
+.toast{position:fixed;bottom:20px;right:20px;background:#0F172A;color:#fff;padding:12px 16px;border-radius:10px;max-width:340px;z-index:20}
+.statebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:16px}
+.statebar select{border:1px solid var(--border);border-radius:8px;padding:6px 8px;background:#fff}
+.menu-btn{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:1100px){.sell{grid-template-columns:1fr}.cart{position:static}.kpis{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{display:none;position:fixed;inset:37px 0 0 0;z-index:15}aside.open{display:flex}.menu-btn{display:inline-flex}main{padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}table{font-size:13px}.hide-sm{display:none}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner" role="note">Design-concept prototype by Maria Zha-Zha C. Bio · Sample data only · No real transactions · <a href="../../case-studies/zc-smart-pos.html">Read the case study</a></div>
+<div class="app">
+  <aside id="side" aria-label="Main navigation">
+    <div class="logo"><i aria-hidden="true"></i>ZC Smart POS</div>
+    <nav><ul id="nav"></ul></nav>
+    <div class="ctx">
+      <label>Branch <select id="branch"><option value="all">All branches</option><option value="qc">Quezon City</option><option value="mk">Makati</option><option value="cb">Cebu</option></select></label>
+      <label>Signed in as (role) <select id="role"><option value="owner">Owner</option><option value="manager">Branch manager</option><option value="cashier">Cashier</option></select></label>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="pay" aria-labelledby="payTitle"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+const peso = n => "₱" + n.toLocaleString("en-PH", {minimumFractionDigits:2, maximumFractionDigits:2});
+const $ = s => document.querySelector(s);
+const CATS = ["All","Coffee","Bakery","Drinks","Merch"];
+let products = [
+ {id:"P001",name:"Café latte",cat:"Coffee",price:145,stock:{qc:42,mk:30,cb:18},min:10,color:"#C7A17A"},
+ {id:"P002",name:"Americano",cat:"Coffee",price:120,stock:{qc:55,mk:40,cb:26},min:10,color:"#8B5E3C"},
+ {id:"P003",name:"Spanish latte",cat:"Coffee",price:165,stock:{qc:8,mk:22,cb:12},min:10,color:"#D6B48C"},
+ {id:"P004",name:"Ensaymada",cat:"Bakery",price:65,stock:{qc:24,mk:4,cb:15},min:8,color:"#F4D58D"},
+ {id:"P005",name:"Ube pandesal (6)",cat:"Bakery",price:90,stock:{qc:0,mk:12,cb:9},min:6,color:"#8E6BBF"},
+ {id:"P006",name:"Calamansi juice",cat:"Drinks",price:85,stock:{qc:30,mk:28,cb:20},min:8,color:"#B5D334"},
+ {id:"P007",name:"Bottled water",cat:"Drinks",price:35,stock:{qc:80,mk:60,cb:45},min:20,color:"#7DD3FC"},
+ {id:"P008",name:"Tote bag",cat:"Merch",price:350,stock:{qc:6,mk:3,cb:0},min:5,color:"#94A3B8"}
+];
+const PERMS = {owner:["sell","inventory","products","reports","users"],manager:["sell","inventory","products","reports"],cashier:["sell"]};
+const PAGES = [["sell","Sell"],["inventory","Inventory"],["products","Products"],["reports","Sales dashboard"],["users","Users & roles"]];
+let state = {page:"sell",cat:"All",q:"",cart:[],discount:0,branch:"all",role:"owner",sim:"normal",sales:[]};
+const branchKey = () => state.branch==="all" ? "qc" : state.branch;
+const isLow = p => state.branch==="all" ? Object.values(p.stock).some(v=>v<=p.min) : p.stock[state.branch]<=p.min;
+const stockOf = p => state.branch==="all" ? Object.values(p.stock).reduce((a,b)=>a+b,0) : p.stock[state.branch];
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,3500)}
+function can(p){return PERMS[state.role].includes(p)}
+function renderNav(){
+  $("#nav").innerHTML = PAGES.map(([k,l])=>`<li><button data-page="${k}" ${state.page===k?'aria-current="page"':''} ${can(k)?'':'disabled aria-disabled="true"'}>${l}${can(k)?'':'<small>No access</small>'}</button></li>`).join("");
+}
+function go(p){ if(!can(p)) return; state.page=p; render(); $("#main").focus(); $("#side").classList.remove("open"); }
+function stateBar(){return `<div class="statebar"><span>Preview state:</span><select id="sim" aria-label="Preview state"><option value="normal">Normal</option><option value="loading">Loading</option><option value="error">Error (offline)</option><option value="empty">Empty</option></select><button class="btn sec menu-btn" id="menu" aria-controls="side" aria-expanded="false">Menu</button></div>`}
+function header(t,s){return `<div class="top"><div><h1>${t}</h1><p class="sub">${s}</p></div></div>`+stateBar()}
+
+// ---------- SELL ----------
+function sellView(){
+  const list = products.filter(p=>(state.cat==="All"||p.cat===state.cat) && p.name.toLowerCase().includes(state.q.toLowerCase()));
+  let body;
+  if(state.sim==="loading") body = `<div class="grid" aria-busy="true" aria-label="Loading products">${'<div class="skel"></div>'.repeat(8)}</div>`;
+  else if(state.sim==="error") body = `<div class="alert err" role="alert"><b>Can't reach the server.</b>You can keep selling: sales are saved on this device and sync when you're back online. <button class="btn sec" style="margin-top:8px" data-retry>Try again</button></div>`;
+  else if(state.sim==="empty"||!list.length) body = `<div class="empty"><strong>${state.sim==="empty"?"No products yet":"No products match “"+esc(state.q)+"”"}</strong>${state.sim==="empty"?"Add your first product to start selling.":"Check the spelling or clear the search."}<div style="margin-top:12px">${state.sim==="empty"?(can("products")?'<button class="btn" data-go="products">Add a product</button>':'Ask your manager to add products.'):'<button class="btn sec" data-clear>Clear search</button>'}</div></div>`;
+  else body = `<div class="grid">${list.map(p=>{const s=stockOf(p);return `<button class="prod" data-add="${p.id}" ${s<=0?'disabled':''} aria-label="${p.name}, ${peso(p.price)}, ${s<=0?'out of stock':s+' in stock'}"><div class="sw" style="background:${p.color}" aria-hidden="true"></div><b>${p.name}</b><span>${peso(p.price)}</span>${s<=0?'<span class="badge b-err">Out of stock</span>':s<=p.min?'<span class="badge b-warn">Low: '+s+'</span>':''}</button>`}).join("")}</div>`;
+  const sub = state.cart.reduce((a,l)=>a+l.qty*l.price,0), disc = sub*state.discount/100, vat = (sub-disc)/1.12*0.12, total = sub-disc;
+  const cart = state.cart.length ? state.cart.map(l=>`<div class="line"><div><b>${l.name}</b><div class="help">${peso(l.price)} each</div></div><b>${peso(l.qty*l.price)}</b><div class="qty" role="group" aria-label="Quantity for ${l.name}"><button data-dec="${l.id}" aria-label="Decrease">−</button><span aria-live="polite" style="min-width:24px;text-align:center">${l.qty}</span><button data-inc="${l.id}" aria-label="Increase">+</button></div><button class="btn sec" style="min-height:36px;padding:4px 10px" data-rm="${l.id}">Remove</button></div>`).join("")
+    : `<div class="empty"><strong>Cart is empty</strong>Tap a product to add it.</div>`;
+  return header("Sell","Search or tap products, review the cart, then take payment.")+
+  `<div class="sell"><section aria-label="Products"><div class="toolbar"><label class="sr" for="q">Search products</label><input id="q" class="input" style="max-width:340px" placeholder="Search products (press /)" value="${esc(state.q)}"><div class="chips" role="group" aria-label="Category">${CATS.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${state.cat===c}">${c}</button>`).join("")}</div></div>${body}</section>
+  <section class="card cart" aria-label="Cart"><h2>Current sale${state.cart.length?` · ${state.cart.reduce((a,l)=>a+l.qty,0)} items`:''}</h2>${cart}
+  <div class="field"><label for="disc">Discount</label><select id="disc" class="input" ${can("reports")?'':'disabled aria-describedby="discHelp"'}><option value="0">None</option><option value="5" ${state.discount==5?'selected':''}>5% promo</option><option value="20" ${state.discount==20?'selected':''}>20% senior / PWD</option></select>${can("reports")?'':'<span class="help" id="discHelp">Discounts need a manager. Ask a manager to approve.</span>'}</div>
+  <div class="tot"><span>Subtotal</span><span>${peso(sub)}</span><span>Discount</span><span>−${peso(disc)}</span><span>VAT (12%, included)</span><span>${peso(vat)}</span><span class="big">Total</span><span class="big">${peso(total)}</span></div>
+  <button class="btn block" id="charge" ${state.cart.length?'':'disabled'}>Charge ${peso(total)}</button>
+  ${state.cart.length?'<button class="btn sec block" id="clearCart">Clear sale</button>':''}</section></div>`;
+}
+function addToCart(id){const p=products.find(x=>x.id===id);const s=stockOf(p);const l=state.cart.find(x=>x.id===id);const q=(l?l.qty:0)+1;
+  if(q>s){toast(`Only ${s} ${p.name} in stock at this branch.`);return}
+  if(l)l.qty=q;else state.cart.push({id,name:p.name,price:p.price,qty:1});render();}
+function openPay(){
+  const total = state.cart.reduce((a,l)=>a+l.qty*l.price,0)*(1-state.discount/100);
+  const d=$("#pay");
+  d.innerHTML=`<form class="dlg" id="payForm" novalidate><h2 id="payTitle">Take payment · ${peso(total)}</h2>
+  <fieldset style="border:0;padding:0;margin:0"><legend class="field" style="font-weight:600;font-size:14px;margin-bottom:6px">Payment method</legend><div class="seg"><label><input type="radio" name="m" value="cash" checked><span>Cash</span></label><label><input type="radio" name="m" value="card"><span>Card</span></label><label><input type="radio" name="m" value="ewallet"><span>E-wallet</span></label></div></fieldset>
+  <div class="field" id="cashField"><label for="tendered">Cash received</label><input id="tendered" class="input" inputmode="decimal" autocomplete="off" aria-describedby="tendHelp"><span class="help" id="tendHelp">Enter the amount the customer gave you.</span></div>
+  <div class="field" id="refField" hidden><label for="ref">Reference number</label><input id="ref" class="input" autocomplete="off" aria-describedby="refHelp"><span class="help" id="refHelp">From the card terminal or e-wallet receipt (6–12 characters).</span></div>
+  <p id="change" class="help" aria-live="polite"></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn sec" id="cancelPay">Back to cart</button><button class="btn" id="confirmPay">Confirm payment</button></div></form>`;
+  d.showModal(); $("#tendered").focus();
+  const f=$("#payForm");
+  f.addEventListener("change",()=>{const m=f.m.value;$("#cashField").hidden=m!=="cash";$("#refField").hidden=m==="cash";});
+  $("#tendered").addEventListener("input",e=>{const v=parseFloat(e.target.value);$("#change").textContent=v>=total?`Change due: ${peso(v-total)}`:""});
+  $("#cancelPay").onclick=()=>d.close();
+  f.onsubmit=e=>{e.preventDefault();f.querySelectorAll(".errtxt").forEach(x=>x.remove());f.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
+    const m=f.m.value; let bad=null;
+    if(m==="cash"){const v=parseFloat($("#tendered").value);if(isNaN(v))bad=["tendered","Enter the cash received, for example 500."];else if(v<total)bad=["tendered",`Cash received is ${peso(total-v)} short of the total.`];}
+    else{const r=$("#ref").value.trim();if(!/^[A-Za-z0-9]{6,12}$/.test(r))bad=["ref","Enter the 6–12 character reference from the receipt."];}
+    if(bad){const el=$("#"+bad[0]);el.setAttribute("aria-invalid","true");const s=document.createElement("span");s.className="errtxt";s.id=bad[0]+"Err";s.textContent=bad[1];el.after(s);el.setAttribute("aria-describedby",bad[0]+"Err");el.focus();return}
+    const btn=$("#confirmPay");btn.disabled=true;btn.textContent="Processing…";btn.setAttribute("aria-busy","true");
+    setTimeout(()=>{ if(state.sim==="error"){btn.disabled=false;btn.textContent="Confirm payment";const s=document.createElement("div");s.className="alert err";s.setAttribute("role","alert");s.innerHTML="<b>Payment not recorded.</b>The connection dropped. Nothing was charged. Try again.";f.prepend(s);return}
+      const ref="ZC-"+Date.now().toString(36).toUpperCase().slice(-6);
+      state.cart.forEach(l=>{const p=products.find(x=>x.id===l.id);p.stock[branchKey()]=Math.max(0,p.stock[branchKey()]-l.qty)});
+      state.sales.push({ref,total,items:state.cart.reduce((a,l)=>a+l.qty,0),method:m,at:new Date()});
+      d.innerHTML=`<div class="dlg" role="status"><span class="badge b-ok">Payment recorded</span><h2>Sale complete</h2><p style="margin:0">Receipt <b>${ref}</b> · ${peso(total)} · ${m}</p><p class="help" style="margin:0">Stock has been updated for this branch.</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" id="printR">Print receipt</button><button class="btn" id="newSale">New sale</button></div></div>`;
+      $("#newSale").focus();$("#newSale").onclick=()=>{d.close();state.cart=[];state.discount=0;render()};$("#printR").onclick=()=>toast("Receipt sent to printer (simulated).");
+    },900);};
+}
+// ---------- INVENTORY ----------
+function inventoryView(){
+  if(state.sim==="loading")return header("Inventory","Stock levels by branch.")+`<div class="skel" style="height:300px" aria-busy="true"></div>`;
+  if(state.sim==="error")return header("Inventory","Stock levels by branch.")+`<div class="alert err" role="alert"><b>Inventory couldn't load.</b>Showing nothing rather than out-of-date counts. <button class="btn sec" data-retry>Try again</button></div>`;
+  if(state.sim==="empty")return header("Inventory","Stock levels by branch.")+`<div class="empty"><strong>No stock records</strong>Products appear here once they are added.</div>`;
+  const low=products.filter(isLow);
+  return header("Inventory",`Stock levels · ${$("#branch").selectedOptions[0].text}.`)+
+  (low.length?`<div class="alert warn" role="status" style="margin-bottom:14px"><b>${low.length} products are low or out of stock.</b>${low.map(p=>p.name).join(", ")}</div>`:"")+
+  `<div class="card" style="overflow-x:auto"><table><caption class="sr">Inventory</caption><thead><tr><th scope="col">Product</th><th scope="col" class="hide-sm">SKU</th><th scope="col">QC</th><th scope="col">Makati</th><th scope="col">Cebu</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>
+  ${products.map(p=>{const s=stockOf(p);return `<tr><td>${p.name}</td><td class="hide-sm">${p.id}</td><td>${p.stock.qc}</td><td>${p.stock.mk}</td><td>${p.stock.cb}</td><td>${s<=0?'<span class="badge b-err">Out</span>':isLow(p)?'<span class="badge b-warn">Low</span>':'<span class="badge b-ok">OK</span>'}</td><td><button class="btn sec" style="min-height:36px;padding:4px 10px" data-adjust="${p.id}">Adjust</button></td></tr>`}).join("")}</tbody></table></div>`;
+}
+function adjust(id){const p=products.find(x=>x.id===id);const d=$("#pay");const b=branchKey();
+  d.innerHTML=`<form class="dlg" id="adjF" novalidate><h2 id="payTitle">Adjust stock · ${p.name}</h2><p class="help" style="margin:0">Branch: ${({qc:"Quezon City",mk:"Makati",cb:"Cebu"})[b]} · Current: ${p.stock[b]}</p>
+  <div class="field"><label for="amt">Change (use − for removals)</label><input id="amt" class="input" inputmode="numeric" placeholder="e.g. 12 or -3"></div>
+  <div class="field"><label for="why">Reason</label><select id="why" class="input"><option value="">Choose a reason</option><option>Delivery received</option><option>Damaged / expired</option><option>Count correction</option></select></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn sec" id="x">Cancel</button><button class="btn">Save adjustment</button></div></form>`;
+  d.showModal();$("#amt").focus();$("#x").onclick=()=>d.close();
+  $("#adjF").onsubmit=e=>{e.preventDefault();$("#adjF").querySelectorAll(".errtxt").forEach(x=>x.remove());
+    const n=parseInt($("#amt").value,10),why=$("#why").value;let err=null;
+    if(isNaN(n)||n===0)err=["amt","Enter a whole number other than 0."];else if(p.stock[b]+n<0)err=["amt",`You can remove at most ${p.stock[b]}.`];else if(!why)err=["why","Choose why the stock changed. It is kept in the audit log."];
+    if(err){const el=$("#"+err[0]);el.setAttribute("aria-invalid","true");const s=document.createElement("span");s.className="errtxt";s.id=err[0]+"E";s.textContent=err[1];el.after(s);el.setAttribute("aria-describedby",err[0]+"E");el.focus();return}
+    p.stock[b]+=n;d.close();toast(`${p.name}: ${n>0?"+":""}${n} saved (${why}).`);render();};
+}
+// ---------- PRODUCTS ----------
+function productsView(){return header("Products","Add a product. Required fields are marked.")+
+ `<form class="card" id="prodF" novalidate style="max-width:560px;display:grid;gap:14px">
+ <div class="field"><label for="pn">Product name (required)</label><input id="pn" class="input" autocomplete="off"></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="pp">Price in ₱ (required)</label><input id="pp" class="input" inputmode="decimal"></div><div class="field"><label for="pc">Category</label><select id="pc" class="input">${CATS.slice(1).map(c=>`<option>${c}</option>`).join("")}</select></div></div>
+ <div class="field"><label for="ps">SKU (required)</label><input id="ps" class="input" aria-describedby="psH" autocomplete="off"><span class="help" id="psH">Letters and numbers, must be unique, e.g. P009.</span></div>
+ <div style="display:flex;gap:10px"><button class="btn">Save product</button><button type="reset" class="btn sec">Reset</button></div></form>`}
+function saveProduct(e){e.preventDefault();const f=$("#prodF");f.querySelectorAll(".errtxt").forEach(x=>x.remove());f.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
+ const name=$("#pn").value.trim(),price=parseFloat($("#pp").value),sku=$("#ps").value.trim().toUpperCase();const errs=[];
+ if(!name)errs.push(["pn","Enter a product name."]);
+ if(isNaN(price)||price<=0)errs.push(["pp","Enter a price above ₱0, for example 120."]);
+ if(!/^[A-Z0-9]{3,10}$/.test(sku))errs.push(["ps","Use 3–10 letters or numbers."]);else if(products.some(p=>p.id===sku))errs.push(["ps",`SKU ${sku} is already used by ${products.find(p=>p.id===sku).name}.`]);
+ if(errs.length){const sum=document.createElement("div");sum.className="alert err errtxt";sum.setAttribute("role","alert");sum.innerHTML=`<b>Fix ${errs.length} field${errs.length>1?"s":""} to save:</b>`+errs.map(([i,m])=>`<a href="#${i}">${m}</a>`).join("<br>");f.prepend(sum);
+   errs.forEach(([i,m])=>{const el=$("#"+i);el.setAttribute("aria-invalid","true");const s=document.createElement("span");s.className="errtxt";s.textContent=m;el.after(s)});$("#"+errs[0][0]).focus();return}
+ products.push({id:sku,name,cat:$("#pc").value,price,stock:{qc:0,mk:0,cb:0},min:5,color:"#A5B4FC"});toast(`${name} saved. Add stock in Inventory.`);f.reset();}
+// ---------- REPORTS ----------
+function reportsView(){
+ if(state.sim==="loading")return header("Sales dashboard","")+`<div class="kpis">${'<div class="skel" style="height:90px"></div>'.repeat(4)}</div>`;
+ if(state.sim==="error")return header("Sales dashboard","")+`<div class="alert err" role="alert"><b>Reports are unavailable.</b>Last successful update: 10:42 AM. <button class="btn sec" data-retry>Try again</button></div>`;
+ const base={all:[18,22,19,26,31,35,28],qc:[8,9,8,11,13,15,12],mk:[6,8,7,9,11,12,10],cb:[4,5,4,6,7,8,6]}[state.branch];
+ const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];const mx=Math.max(...base);
+ const extra=state.sales.reduce((a,s)=>a+s.total,0);
+ const week=base.reduce((a,b)=>a+b,0)*1000+extra;
+ const bars=base.map((v,i)=>`<g><rect x="${i*52+20}" y="${170-v/mx*140}" width="34" height="${v/mx*140}" rx="6" fill="#4338CA"></rect><text x="${i*52+37}" y="190" text-anchor="middle" font-size="12" fill="#475569">${days[i]}</text><text x="${i*52+37}" y="${164-v/mx*140}" text-anchor="middle" font-size="11" fill="#0F172A">${v}k</text></g>`).join("");
+ return header("Sales dashboard",`This week · ${$("#branch").selectedOptions[0].text} · sample data`)+
+ `<div class="kpis"><div class="card kpi"><span>Net sales</span><b>${peso(week)}</b><span class="badge b-n">Sample data</span></div><div class="card kpi"><span>Transactions</span><b>${(base.reduce((a,b)=>a+b,0)*7+state.sales.length).toLocaleString()}</b></div><div class="card kpi"><span>Avg. basket</span><b>${peso(142.8)}</b></div><div class="card kpi"><span>Low-stock items</span><b>${products.filter(isLow).length}</b></div></div>
+ <div class="row2"><div class="card"><h2>Daily net sales (₱ thousands)</h2><svg viewBox="0 0 380 200" role="img" aria-labelledby="chT chD" style="width:100%;height:auto"><title id="chT">Daily net sales</title><desc id="chD">${days.map((d,i)=>d+" "+base[i]+" thousand pesos").join(", ")}</desc>${bars}</svg></div>
+ <div class="card"><h2>Top products</h2><table><thead><tr><th scope="col">Product</th><th scope="col">Units</th></tr></thead><tbody><tr><td>Café latte</td><td>412</td></tr><tr><td>Americano</td><td>388</td></tr><tr><td>Ensaymada</td><td>264</td></tr><tr><td>Calamansi juice</td><td>201</td></tr></tbody></table>
+ <button class="btn sec" style="margin-top:12px" id="csv">Export CSV</button></div></div>
+ <div class="card" style="margin-top:16px"><h2>Today's sales from this prototype</h2>${state.sales.length?`<table><thead><tr><th>Receipt</th><th>Items</th><th>Method</th><th>Total</th></tr></thead><tbody>${state.sales.map(s=>`<tr><td>${s.ref}</td><td>${s.items}</td><td>${s.method}</td><td>${peso(s.total)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty"><strong>No sales yet today</strong>Complete a sale on the Sell screen and it appears here.</div>'}</div>`}
+// ---------- USERS ----------
+function usersView(){return header("Users & roles","Who can do what. Owners manage roles.")+
+ `<div class="card" style="overflow-x:auto"><table><thead><tr><th scope="col">Permission</th><th scope="col">Owner</th><th scope="col">Branch manager</th><th scope="col">Cashier</th></tr></thead><tbody>
+ ${[["Sell and take payment",1,1,1],["Apply discounts",1,1,0],["Void a completed sale",1,1,0],["Adjust stock",1,1,0],["Add / edit products",1,1,0],["View sales dashboard",1,1,0],["View all branches",1,0,0],["Manage users and roles",1,0,0]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v?'<span class="badge b-ok">Allowed</span>':'<span class="badge b-n">No</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <p class="help">Switch “Signed in as” in the sidebar to see the interface change for each role.</p>`}
+
+const VIEWS={sell:sellView,inventory:inventoryView,products:productsView,reports:reportsView,users:usersView};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){renderNav();$("#main").innerHTML=VIEWS[state.page]();const sim=$("#sim");if(sim)sim.value=state.sim;
+  const q=$("#q");if(q){q.oninput=e=>{state.q=e.target.value;const pos=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(pos,pos)}}
+  const f=$("#prodF");if(f)f.onsubmit=saveProduct;}
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;
+  if(t.dataset.page)go(t.dataset.page);else if(t.dataset.go)go(t.dataset.go);else if(t.dataset.cat){state.cat=t.dataset.cat;render()}
+  else if(t.dataset.add)addToCart(t.dataset.add);else if(t.dataset.inc)addToCart(t.dataset.inc);
+  else if(t.dataset.dec){const l=state.cart.find(x=>x.id===t.dataset.dec);l.qty--;if(!l.qty)state.cart=state.cart.filter(x=>x!==l);render()}
+  else if(t.dataset.rm){state.cart=state.cart.filter(x=>x.id!==t.dataset.rm);render()}
+  else if(t.dataset.adjust)adjust(t.dataset.adjust);else if(t.hasAttribute("data-retry")){state.sim="normal";render();toast("Reconnected.")}
+  else if(t.hasAttribute("data-clear")){state.q="";render()}
+  else if(t.id==="charge")openPay();else if(t.id==="clearCart"){if(confirm("Clear this sale? Items will be removed from the cart.")){state.cart=[];render()}}
+  else if(t.id==="csv"){const rows=[["product","qc","makati","cebu"],...products.map(p=>[p.name,p.stock.qc,p.stock.mk,p.stock.cb])];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));a.download="zc-smart-pos-sample.csv";a.click();toast("CSV downloaded (sample data).")}
+  else if(t.id==="menu"){const s=$("#side");s.classList.toggle("open");t.setAttribute("aria-expanded",s.classList.contains("open"))}});
+document.addEventListener("change",e=>{if(e.target.id==="sim"){state.sim=e.target.value;render()}if(e.target.id==="disc"){state.discount=+e.target.value;render()}
+  if(e.target.id==="branch"){state.branch=e.target.value;render()}
+  if(e.target.id==="role"){state.role=e.target.value;if(state.role!=="owner"&&state.branch==="all"){state.branch="qc";$("#branch").value="qc"}$("#branch").disabled=state.role!=="owner";if(!can(state.page))state.page="sell";if(!can("reports"))state.discount=0;render();toast("Now viewing as "+e.target.selectedOptions[0].text+".")}});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){const q=$("#q");if(q){e.preventDefault();q.focus()}}});
+const qs=new URLSearchParams(location.search);if(qs.get("page"))state.page=qs.get("page");if(qs.get("sim"))state.sim=qs.get("sim");if(qs.get("role")){state.role=qs.get("role");$("#role").value=state.role}
+if(qs.get("cart")){["P001","P001","P004","P006"].forEach(addToCart)}
+render();
+</script>
+</body>
+</html>

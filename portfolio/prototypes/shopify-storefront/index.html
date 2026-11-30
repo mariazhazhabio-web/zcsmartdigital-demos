@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen &amp; Loam — Shopify Storefront Concept</title>
+<meta name="description" content="Independent Shopify theme concept by Maria Zha-Zha Cornillez Bio: a fictional botanical body-care brand with collections, filters, variants, cart drawer and checkout preview.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%232F3B2A'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia' font-size='13' fill='%23C9A24A'%3EL%26L%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept-bar" role="note">Shopify theme concept by Maria Bio · fictional brand, sample products · no real orders or payments · <a href="../../case-studies/shopify-storefront.html">Case study</a></div>
+<div class="announce"><strong>Free shipping</strong> on orders over $60 · Use code <strong>WELCOME10</strong> for 10% off your first order</div>
+<header class="hdr">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <button class="ibtn burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <ul class="menu" id="menu">
+        <li><a href="#/collections/all">Shop all</a></li>
+        <li><a href="#/collections/bath-body">Bath &amp; Body</a></li>
+        <li><a href="#/collections/home-scents">Home Scents</a></li>
+        <li><a href="#/collections/gift-sets">Gifts</a></li>
+      </ul>
+    </nav>
+    <a class="brand" href="#/">Lumen &amp; Loam<small>Island botanicals</small></a>
+    <div class="tools">
+      <button class="ibtn" id="openSearch" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <a class="ibtn" href="#/account" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <button class="ibtn" id="openCart" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 11.2a2 2 0 01-2 1.8H8.2a2 2 0 01-2-1.8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="count" id="count" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="#/" style="font-size:24px">Lumen &amp; Loam</a><p style="margin-top:12px;max-width:26em">A fictional brand created to demonstrate Shopify storefront design. Island botanicals, small batches, simple rituals.</p></div>
+      <div><h2>Shop</h2><ul><li><a href="#/collections/bath-body">Bath &amp; Body</a></li><li><a href="#/collections/home-scents">Home Scents</a></li><li><a href="#/collections/gift-sets">Gift Sets</a></li><li><a href="#/collections/all">Shop all</a></li></ul></div>
+      <div><h2>Help</h2><ul><li><a href="#/account">My account</a></li><li><a href="#/cart">Cart</a></li><li><a href="#/collections/all">Shipping &amp; returns</a></li></ul></div>
+      <div><h2>Join the list</h2><p style="margin:0">New scents and early access. No spam.</p>
+        <form class="news" id="news" novalidate><label class="sr-only" for="nEmail">Email address</label><input id="nEmail" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn btn-accent" style="min-height:44px;padding:10px 18px">Sign up</button></form><p id="nMsg" class="small" role="status" style="color:#E9C46A"></p></div>
+    </div>
+    <div class="legal"><span>© 2026 Lumen &amp; Loam (fictional) · Theme concept: Maria Zha-Zha Cornillez Bio</span><span>Preview build · sample data only</span></div>
+  </div>
+</footer>
+
+<div id="layer"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
