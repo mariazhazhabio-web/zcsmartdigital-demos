@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ZC Smart Digital company intro: animation source (1920x1080)</title>
+<!--
+  Source for zc-smart-digital-intro.mp4. render(t) draws the frame for t seconds, so it renders the same every time.
+  Preview: open over http, press Space to play/pause, R to restart. Captions come from script.json.
+  Brand: navy #04102b / #081a42, blue #1e7bff / #3aa0ff, gold gradient #fbe17a → #e9a42b, Poppins.
+-->
+<style>
+  html,body{margin:0;background:#020920}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Poppins,"Segoe UI",Arial,sans-serif;color:#e8eefc;
+    background:radial-gradient(circle at 80% 15%,rgba(30,123,255,.28),transparent 45%),radial-gradient(circle at 10% 95%,rgba(18,48,110,.65),transparent 50%),linear-gradient(160deg,#061433,#020920 70%)}
+  .abs{position:absolute}
+  .gold{background:linear-gradient(100deg,#fbe17a 0%,#f6c744 35%,#e9a42b 70%,#fbd650 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mark{left:64px;top:52px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:26px;color:#fff}
+  .mono{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(180deg,#fff3b4,#fbd650 32%,#eeb02e 68%,#c98a1c);color:#04102b;font-weight:800;font-size:22px;letter-spacing:-.02em}
+  .chip{display:inline-block;padding:10px 22px;border-radius:999px;border:2px solid #f6c744;color:#fbe17a;font-weight:700;font-size:24px;letter-spacing:.08em;text-transform:uppercase}
+  .h1{font-weight:700;font-size:88px;line-height:1.08;color:#fff;letter-spacing:-.01em}
+  .p{font-size:36px;color:#a9b8d8;line-height:1.4}
+  .card{background:linear-gradient(160deg,rgba(18,48,110,.75),rgba(8,26,66,.9));border:2px solid rgba(140,200,255,.22);border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .note{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:18px;background:#fff;color:#14243d;font-size:26px;font-weight:600;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto}
+  .btn{display:inline-flex;align-items:center;gap:20px;padding:32px 60px;border-radius:999px;background:linear-gradient(100deg,#fbe17a,#f6c744 35%,#e9a42b 70%,#fbd650);color:#14152b;font-weight:800;font-size:50px;box-shadow:0 18px 50px rgba(246,199,68,.35)}
+  .cap{left:50%;bottom:52px;transform:translateX(-50%);max-width:1560px;text-align:center;font-size:42px;font-weight:600;line-height:1.3;background:rgba(2,9,32,.85);padding:14px 30px;border-radius:14px;color:#fff}
+</style>
+</head>
+<body>
+<div id="stage"><div id="layer"></div><img id="logoMark" src="zc-logo-1024.png" alt="" style="position:absolute;left:58px;top:40px;width:68px;height:68px;opacity:0"><img id="logoBig" src="zc-logo-1024.png" alt="" style="position:absolute;left:0;top:0;width:600px;height:600px;opacity:0;filter:drop-shadow(0 0 40px rgba(246,199,68,.35))"></div>
+<script>
+var CUES=null, WARP=null, DUR=75;
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function prog(t,a,b){return clamp((t-a)/(b-a),0,1)}
+function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+function easeOut(p){return 1-Math.pow(1-p,3)}
+function fade(t,a,b,c,d){return Math.min(ease(prog(t,a,b)), d===undefined?1:1-ease(prog(t,c,d)))}
+function S(o){return 'opacity:'+o.toFixed(3)+';'}
+function T(x,y,s){return 'transform:translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+(s||1).toFixed(3)+');'}
+function warpT(t){ if(!WARP) return t; for(var i=1;i<WARP.length;i++){var a=WARP[i-1],b=WARP[i]; if(t<=b[0]) return a[1]+(t-a[0])*(b[1]-a[1])/(b[0]-a[0]);} return WARP[WARP.length-1][1]; }
+function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+
+/* simple line icons (stroke = currentColor) */
+function icon(n,sz,col){
+  var p={
+    mega:'<path d="M3 10v4h3l6 4V6L6 10H3z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/>',
+    video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+    web:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 9l-2 2 2 2M15 9l2 2-2 2"/>',
+    bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3.5" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M2 13h3M19 13h3"/>',
+    va:'<path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="12" width="4" height="6" rx="1.5"/><rect x="17.5" y="12" width="4" height="6" rx="1.5"/><path d="M19.5 18a4 4 0 0 1-4 3h-2"/>',
+    lead:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+    course:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/>',
+    data:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'
+  }[n];
+  return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||'currentColor')+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+}
+
+var SERVICES=[
+  {t:21.4,ic:'mega',n:'Digital Marketing &amp; Advertising',d:'Reach the right audience with strategic social media, search and paid advertising campaigns.',b:['Social media management and content calendars','Facebook, Instagram, TikTok and Google ad campaigns','Search engine optimisation (SEO)']},
+  {t:25.5,ic:'video',n:'AI Video &amp; Content Creation',d:'Professional videos, graphics and written content produced faster with AI-powered creative tools.',b:['AI-assisted promotional and explainer videos','Short-form videos for Reels, TikTok and Shorts','AI avatars, voice-overs and subtitles']},
+  {t:28.3,ic:'web',n:'Web &amp; App Development',d:'Fast, mobile-friendly websites, landing pages and web apps designed to turn visitors into customers.',b:['Business websites and landing pages','E-commerce and online booking websites','Custom web applications and client portals']},
+  {t:32.2,ic:'bot',n:'AI &amp; Business Automation',d:'Save time with AI chatbots, smart workflows and automated processes that run around the clock.',b:['AI chatbots for websites and messaging apps','Workflow automation with n8n and similar tools','CRM setup and lead routing']},
+  {t:37.0,ic:'va',n:'Virtual Assistant Services',d:'Reliable remote support for administration, customer service, scheduling and daily operations.',b:['Email, calendar and appointment management','Customer service and inquiry handling','Data entry, research and document preparation']},
+  {t:41.5,ic:'lead',n:'Lead Generation &amp; Property Sourcing',d:'Qualified leads and property opportunities sourced and organised for your sales pipeline.',b:['Targeted B2B and B2C lead research','Lead capture funnels and landing pages','Property sourcing based on your criteria']},
+  {t:46.3,ic:'course',n:'Online Courses &amp; Digital Training',d:'Practical training in AI, digital marketing and online business skills for individuals and teams.',b:['AI tools for business and productivity','Digital marketing and social media training','Virtual assistant skills training']},
+  {t:49.5,ic:'data',n:'Data Analytics &amp; Business Reporting',d:'Customised dashboards, automated reports and data solutions that turn business data into clear decisions.',b:['Automated Excel and Google Sheets','Interactive business dashboards','Sales and revenue monitoring']}
+];
+
+function particles(t){
+  var s='';
+  for(var i=0;i<46;i++){
+    var x=(rnd(i)*1920+t*(8+rnd(i+9)*18))%1980-30, y=(rnd(i+3)*1080-t*(4+rnd(i+5)*10)+2160)%1080, r=1.5+rnd(i+7)*2.5, o=.15+rnd(i+11)*.35;
+    s+='<div class="abs" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;width:'+(r*2).toFixed(1)+'px;height:'+(r*2).toFixed(1)+'px;border-radius:50%;background:'+(i%5===0?'#f6c744':'#8cc8ff')+';opacity:'+o.toFixed(2)+'"></div>';
+  }
+  return s;
+}
+function globe(cx,cy,R,t,op){ // dotted rotating globe with gold link arcs
+  var s='<svg class="abs" style="left:'+(cx-R-10)+'px;top:'+(cy-R-10)+'px;'+S(op)+'" width="'+(2*R+20)+'" height="'+(2*R+20)+'" viewBox="'+(-R-10)+' '+(-R-10)+' '+(2*R+20)+' '+(2*R+20)+'">';
+  s+='<circle r="'+R+'" fill="rgba(30,123,255,.08)" stroke="rgba(140,200,255,.35)" stroke-width="2"/>';
+  var rot=t*0.25, pts=[];
+  for(var la=-75;la<=75;la+=15){ for(var lo=0;lo<360;lo+=12){
+    var phi=la*Math.PI/180, th=lo*Math.PI/180+rot, x=Math.cos(phi)*Math.sin(th), z=Math.cos(phi)*Math.cos(th), y=Math.sin(phi);
+    if(z>-0.05){ s+='<circle cx="'+(x*R).toFixed(1)+'" cy="'+(-y*R).toFixed(1)+'" r="'+(1.6+z*1.8).toFixed(2)+'" fill="#8cc8ff" opacity="'+(.25+z*.6).toFixed(2)+'"/>'; if(la%30===0&&lo%48===0) pts.push([x*R,-y*R,z]); }
+  }}
+  for(var i=0;i+1<pts.length;i+=2){ var a=pts[i],b=pts[i+1]; if(a[2]<.45||b[2]<.45||Math.hypot(a[0]-b[0],a[1]-b[1])>R*.9) continue; var mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2-R*.25;
+    s+='<path d="M'+a[0].toFixed(1)+' '+a[1].toFixed(1)+' Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)+'" fill="none" stroke="#f6c744" stroke-width="2.5" opacity=".6"/>';
+    s+='<circle cx="'+a[0].toFixed(1)+'" cy="'+a[1].toFixed(1)+'" r="5" fill="#f6c744"/>'; }
+  return s+'</svg>';
+}
+
+function scene1(t){ // 0–9.8 a busy business
+  var o=fade(t,0,.5,9.2,9.8); if(o<=0) return '';
+  var notes=[['#1e7bff','New message from a customer'],['#f6c744','3 unread emails'],['#e5484d','Website not loading on mobile?'],['#3aa0ff','Ad budget ends today'],['#8cc8ff','Meeting in 5 minutes'],['#f6c744','Weekly report due Friday'],['#2fbf71','New order #208'],['#e5484d','Missed call']];
+  var s='<div style="'+S(o)+'">';
+  s+='<div class="abs" style="left:120px;top:250px;width:860px"><span class="chip" style="'+S(fade(t,.3,.9))+'">Running a business today</span>'+
+     '<div class="h1" style="margin-top:36px"><span style="'+S(fade(t,.7,1.2))+'">Online.</span> <span style="'+S(fade(t,1.6,2.1))+'">Fast.</span><br><span class="gold" style="'+S(fade(t,2.6,3.2))+'">Always responsive.</span></div>'+
+     '<p class="p" style="margin-top:34px;'+S(fade(t,6.0,6.6))+'">That&rsquo;s a lot to manage on your own.</p></div>';
+  for(var i=0;i<notes.length;i++){
+    var a=.8+i*.62, p=easeOut(prog(t,a,a+.45)); if(p<=0) continue;
+    var shake=t>6?Math.sin(t*22+i)*3*prog(t,6,6.6):0, x=1060+(i%2)*120+rnd(i)*60, y=150+i*98;
+    s+='<div class="abs note" style="left:'+x.toFixed(0)+'px;top:'+y+'px;'+S(p*(t>6.2?.92:1))+T(shake+(1-p)*60,0,.9+.1*p)+'"><span class="dot" style="background:'+notes[i][0]+'"></span>'+notes[i][1]+'</div>';
+  }
+  var cnt=Math.floor(clamp((t-.8)/.62+1,0,8));
+  s+='<div class="abs" style="left:1700px;top:96px;width:96px;height:96px;border-radius:50%;background:#e5484d;color:#fff;font-weight:800;font-size:44px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(229,72,77,.5);'+S(fade(t,.8,1.2))+T(0,0,1+.06*Math.sin(t*6))+'">'+(cnt*3+cnt)+'</div>';
+  return s+'</div>';
+}
+function scene2(t){ // 9.8–15.3 brand reveal
+  var o=fade(t,9.8,10.4,14.8,15.3); if(o<=0) return '';
+  var ring=ease(prog(t,10,11.2)), m=easeOut(prog(t,10.3,11));
+  var tag=[['Smart Solutions',11.3],['Intelligent Automation',12.2],['Global Results',13.1]];
+  var s='<div class="abs" style="left:0;top:0;width:1920px;height:1080px;'+S(o)+'">';
+  s+='<div class="abs" style="left:0;width:1920px;top:735px;text-align:center;font-size:42px;font-weight:600;color:#cfe0ff">';
+  tag.forEach(function(w,i){ s+=(i?'<span style="color:#f6c744;margin:0 26px;'+S(fade(t,w[1],w[1]+.4))+'">&bull;</span>':'')+'<span style="display:inline-block;'+S(fade(t,w[1],w[1]+.4))+T(0,(1-easeOut(prog(t,w[1],w[1]+.5)))*20)+'">'+w[0]+'</span>'; });
+  return s+'</div></div>';
+}
+function scene3(t){ // 15.3–21.2 under one roof
+  var o=fade(t,15.3,15.8,20.7,21.2); if(o<=0) return '';
+  var pil=[['bot','Artificial intelligence',15.7],['web','Creative technology',16.5],['mega','Practical marketing',17.3]];
+  var s='<div style="'+S(o)+'"><div class="abs" style="left:0;width:1920px;top:130px;text-align:center"><div class="h1" style="font-size:76px">Technology, creativity and strategy,<br><span class="gold">under one roof.</span></div></div>';
+  var roof=ease(prog(t,18.1,19.3));
+  s+='<svg class="abs" style="left:420px;top:350px" width="1080" height="200" viewBox="0 0 1080 200"><path d="M20 190 L540 20 L1060 190" fill="none" stroke="#f6c744" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+(1100*roof).toFixed(0)+' 1100"/></svg>';
+  pil.forEach(function(p,i){ var a=easeOut(prog(t,p[2],p[2]+.6));
+    s+='<div class="abs card" style="left:'+(520+i*310)+'px;top:560px;width:270px;height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#8cc8ff;'+S(a)+T(0,(1-a)*120)+'">'+icon(p[0],96)+'<div style="color:#fff;font-weight:700;font-size:30px;text-align:center;line-height:1.2">'+p[1]+'</div></div>'; });
+  return s+'</div>';
+}
+function scene4(t){ // 21.2–53.2 the eight services
+  var o=fade(t,21.2,21.7,52.7,53.2); if(o<=0) return '';
+  var cur=0; SERVICES.forEach(function(sv,i){ if(t>=sv.t) cur=i; });
+  var sv=SERVICES[cur], next=SERVICES[cur+1], sw=easeOut(prog(t,sv.t,sv.t+.45)), out=next?ease(prog(t,next.t-.3,next.t)):0, po=Math.min(sw,1-out);
+  var s='<div style="'+S(o)+'">';
+  s+='<div class="abs" style="left:110px;top:130px;width:780px;'+S(po)+T((1-sw)*-40,0)+'">'+
+     '<span class="chip">What we do &middot; '+String(cur+1).padStart(2,'0')+' / 08</span>'+
+     '<div style="margin:30px 0 18px;color:#f6c744">'+icon(sv.ic,96)+'</div>'+
+     '<div style="font-weight:700;font-size:56px;line-height:1.1;color:#fff">'+sv.n+'</div>'+
+     '<p style="font-size:28px;color:#a9b8d8;line-height:1.42;margin:18px 0 18px">'+sv.d+'</p>'+
+     sv.b.map(function(b,k){ return '<div style="display:flex;gap:16px;align-items:center;font-size:26px;color:#e8eefc;margin:10px 0;'+S(fade(t,sv.t+.5+k*.35,sv.t+.9+k*.35))+'"><span style="width:34px;height:34px;border-radius:50%;background:#f6c744;color:#04102b;font-weight:800;display:grid;place-items:center;font-size:20px">&#10003;</span>'+b+'</div>'; }).join('')+'</div>';
+  SERVICES.forEach(function(v,i){
+    var a=easeOut(prog(t,v.t,v.t+.5)); if(a<=0) return;
+    var col=i%2, row=Math.floor(i/2), x=980+col*440, y=130+row*190, on=i===cur;
+    s+='<div class="abs card" style="left:'+x+'px;top:'+y+'px;width:410px;height:170px;display:flex;align-items:center;gap:22px;padding:0 26px;box-sizing:border-box;'+
+       (on?'border-color:#f6c744;box-shadow:0 0 0 4px rgba(246,199,68,.25),0 30px 60px rgba(0,0,0,.35);':'opacity:.82;')+S(a*(on?1:.82))+T(0,(1-a)*30,on?1.03:1)+'">'+
+       '<span style="flex:0 0 auto;color:'+(on?'#f6c744':'#8cc8ff')+'">'+icon(v.ic,64)+'</span><span style="font-weight:700;font-size:26px;line-height:1.25;color:#fff">'+v.n+'</span></div>';
+  });
+  return s+'</div>';
+}
+function scene5(t){ // 53.2–61.2 process
+  var o=fade(t,53.2,53.7,60.7,61.2); if(o<=0) return '';
+  var st=[['Discover','Free consultation'],['Plan','Written proposal &amp; timeline'],['Build','Design, create &amp; automate'],['Launch','Testing &amp; clear handover'],['Grow','Support &amp; improvements']];
+  var s='<div style="'+S(o)+'"><div class="abs" style="left:0;width:1920px;top:170px;text-align:center"><span class="chip">Our working process</span><div class="h1" style="font-size:74px;margin-top:30px">From first call to <span class="gold">lasting results</span></div></div>';
+  var line=ease(prog(t,54.6,59.4));
+  s+='<div class="abs" style="left:260px;top:560px;width:1400px;height:8px;border-radius:4px;background:rgba(140,200,255,.2)"></div><div class="abs" style="left:260px;top:560px;width:'+(1400*line).toFixed(0)+'px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1e7bff,#f6c744)"></div>';
+  st.forEach(function(p,i){ var a=54.6+i*1.2, on=easeOut(prog(t,a,a+.4)), x=260+i*350;
+    s+='<div class="abs" style="left:'+(x-55)+'px;top:509px;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:40px;'+(on>0?'background:linear-gradient(180deg,#fff3b4,#fbd650 32%,#eeb02e 68%,#c98a1c);color:#04102b;':'background:#081a42;color:#5d77b5;border:3px solid rgba(140,200,255,.35);')+T(0,0,.85+.15*on)+'">0'+(i+1)+'</div>'+
+         '<div class="abs" style="left:'+(x-150)+'px;top:650px;width:300px;text-align:center;'+S(.35+.65*on)+'"><div style="font-weight:700;font-size:40px;color:#fff">'+p[0]+'</div><div style="font-size:25px;color:#a9b8d8;margin-top:6px">'+p[1]+'</div></div>'; });
+  s+='<div class="abs" style="left:0;width:1920px;top:850px;text-align:center;'+S(fade(t,59.4,59.9))+'"><span style="display:inline-block;padding:16px 34px;border-radius:999px;background:rgba(246,199,68,.12);border:2px solid #f6c744;color:#fbe17a;font-weight:700;font-size:32px">Clear communication at every step</span></div>';
+  return s+'</div>';
+}
+function scene6(t){ // 61.2–68.2 local & global partner
+  var o=fade(t,61.2,61.7,67.7,68.2); if(o<=0) return '';
+  var chips=['Real Estate &amp; Property','Retail &amp; E-commerce','Professional Services','Education &amp; Coaching','Health &amp; Wellness','Hospitality &amp; Travel','Startups &amp; SMEs','International Businesses'];
+  var s='<div style="'+S(o)+'">'+globe(520,480,330,t,.95);
+  s+='<div class="abs" style="left:980px;top:150px;width:820px"><div class="h1" style="font-size:64px"><span style="'+S(fade(t,61.5,62))+'">Local businesses.</span><br><span style="'+S(fade(t,62.6,63.1))+'">International brands.</span></div>'+
+     '<div style="font-weight:700;font-size:56px;margin-top:30px;'+S(fade(t,64.8,65.4))+'"><span class="gold">One dependable digital partner.</span></div>'+
+     '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:40px">'+chips.map(function(c,i){var a=easeOut(prog(t,63.2+i*.22,63.6+i*.22));return '<span style="padding:12px 20px;border-radius:999px;background:rgba(30,123,255,.16);border:1px solid rgba(140,200,255,.35);color:#cfe0ff;font-size:24px;font-weight:600;'+S(a)+T(0,(1-a)*16)+'">'+c+'</span>';}).join('')+'</div></div>';
+  return s+'</div>';
+}
+function scene7(t){ // 68.2–75 call to action
+  var o=fade(t,68.2,68.9); if(o<=0) return '';
+  var b=easeOut(prog(t,69,69.8)), pulse=1+.022*Math.sin(Math.max(0,t-69.8)*4.5);
+  return '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;text-align:center;'+S(o)+'">'+
+    '<div class="h1" style="position:absolute;left:0;width:1920px;top:445px;font-size:86px">Let&rsquo;s plan your <span class="gold">next step.</span></div>'+
+    '<div style="position:absolute;left:0;width:1920px;top:590px;'+S(b)+T(0,(1-b)*40,pulse)+'"><span class="btn"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14152b" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a Free Consultation</span></div>'+
+    '<div style="position:absolute;left:0;width:1920px;top:760px;font-size:56px;font-weight:700;color:#fff;'+S(fade(t,70.2,70.9))+'">zcsmartdigital<span class="gold">.com</span></div>'+
+    '<div style="position:absolute;left:0;width:1920px;top:850px;font-size:30px;color:#a9b8d8;'+S(fade(t,71,71.6))+'">Smart Solutions &middot; Intelligent Automation &middot; Global Results</div></div>';
+}
+function logos(t,markO){
+  var m=document.getElementById('logoMark'), b=document.getElementById('logoBig');
+  m.style.opacity=markO.toFixed(3);
+  var o=0,size=600,x=960,y=375,sc=1;
+  if(t<16){ o=fade(t,9.9,10.6,14.8,15.3); sc=.72+.28*easeOut(prog(t,9.9,11.1)); }
+  else if(t>68){ o=fade(t,68.3,69.0); size=270; y=290; sc=.85+.15*easeOut(prog(t,68.3,69.2)); }
+  b.style.width=b.style.height=size+'px'; b.style.left=(x-size/2)+'px'; b.style.top=(y-size/2)+'px';
+  b.style.opacity=o.toFixed(3); b.style.transform='scale('+sc.toFixed(3)+')';
+}
+function captionAt(t){ if(!CUES) return ''; for(var i=0;i<CUES.length;i++){var c=CUES[i]; if(t>=c.start&&t<c.end) return '<div class="abs cap">'+c.text+'</div>';} return ''; }
+function render(vt){
+  var t=warpT(vt);
+  var markO=t<9.6?1:t<10?1-prog(t,9.6,10):t<15.1?0:t<15.5?prog(t,15.1,15.5):t<68.0?1:t<68.4?1-prog(t,68,68.4):0;
+  var mark='<div class="abs mark" style="left:142px;'+S(markO)+'">ZC Smart Digital</div>';
+  document.getElementById('layer').innerHTML=particles(t)+mark+scene1(t)+scene2(t)+scene3(t)+scene4(t)+scene5(t)+scene6(t)+scene7(t)+captionAt(vt);
+  logos(t,markO);
+}
+window.render=render;
+(function(){
+  var playing=false,t0=0,base=0,raf;
+  if(location.search.indexOf('captions=0')<0){ try{ fetch('script.json').then(function(r){return r.json()}).then(function(j){CUES=j.cues;WARP=j.warp||null;DUR=j.duration_s||DUR;render(base)}).catch(function(){}); }catch(e){} }
+  function loop(now){ var t=base+(now-t0)/1000; if(t>=DUR){t=DUR;playing=false;} render(t); if(playing) raf=requestAnimationFrame(loop); else base=t; }
+  document.addEventListener('keydown',function(e){ if(e.code==='Space'){e.preventDefault(); if(playing){playing=false;cancelAnimationFrame(raf);base=Math.min(DUR,base+(performance.now()-t0)/1000);render(base);} else {if(base>=DUR)base=0;playing=true;t0=performance.now();raf=requestAnimationFrame(loop);} } if(e.key==='r'||e.key==='R'){base=0;render(0);} });
+  render(0);
+})();
+</script>
+</body>
+</html>

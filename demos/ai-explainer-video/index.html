@@ -4,8 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Explainer Video · Managed Virtual Assistant · Portfolio Demo by ZC Smart Digital</title>
-  <meta name="description" content="Portfolio Demo: a 45-second narrated, captioned explainer for ZC Smart Digital's managed virtual assistant service.">
-  <meta property="og:image" content="media/poster.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZC Smart Digital">
+  <meta property="og:title" content="AI Explainer Video · Managed Virtual Assistant">
+  <meta property="og:description" content="A 45-second narrated explainer for ZC Smart Digital&#x27;s managed virtual assistant service.">
+  <meta property="og:url" content="https://zcsmartdigital.com/demos/ai-explainer-video/">
+  <meta property="og:image" content="https://zcsmartdigital.com/demos/_cards/share-ai-explainer-video.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Explainer Video demo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zcsmartdigital.com/demos/_cards/share-ai-explainer-video.jpg">
+  <meta name="description" content="Portfolio Demo: a 45-second narrated explainer for ZC Smart Digital's managed virtual assistant service.">
+  <link rel="icon" href="../_shared/zc-logo-64.png" type="image/png">
   <link rel="stylesheet" href="../_shared/demo-shell.css">
   <style>
     :root{--navy:#0B1F3A;--navy-2:#071433;--blue:#1D4E89;--gold:#D4A63A;--gold-2:#F5D27A;--ink:#E6EEFB;--muted:#9fb0d0}
@@ -17,6 +28,7 @@
     .head h1{font-size:clamp(1.7rem,3.6vw,2.6rem);margin:.3rem 0 .4rem}.head h1 em{color:var(--gold-2)}.head p{margin:0;color:var(--muted);max-width:70ch}
     .player{background:#000;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(212,166,58,.35)}
     video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+    .player{max-width:760px}
     video::cue{font-family:"Segoe UI",Arial,sans-serif;font-weight:600;font-size:clamp(14px,2.4vw,26px);background:rgba(5,12,30,.85);color:#fff}
     .controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.9rem 0 0}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.5rem 1rem;border-radius:10px;border:1px solid rgba(212,166,58,.6);background:rgba(212,166,58,.12);color:var(--gold-2);font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
@@ -61,18 +73,16 @@
     <div class="player">
       <video id="vid" controls playsinline preload="metadata" poster="media/poster.jpg" width="1920" height="1080">
         <source src="media/explainer.mp4" type="video/mp4">
-        <track id="capTrack" kind="captions" src="media/explainer.en.vtt" srclang="en" label="English" default>
         Your browser can&rsquo;t play this video. <a href="media/explainer.mp4">Download the MP4</a>.
       </video>
     </div>
     <div class="controls" aria-label="Player controls">
       <button type="button" class="btn btn--solid" id="playBtn">&#9654; Play</button>
       <button type="button" class="btn" id="replayBtn">&#8634; Replay</button>
-      <button type="button" class="btn" id="ccBtn" aria-pressed="true">Captions on</button>
       <span class="note" id="timeNote" aria-live="off">0:00 / 0:45</span>
     </div>
     <div class="chapters" id="chapters" aria-label="Chapters"></div>
-    <p class="note"><span class="status">Narrated</span><span class="status">Captioned</span> Voice-over by an AI voice with a warm Filipino English accent (ElevenLabs). Captions are on by default, so the story also works with the sound off.</p>
+    <p class="note"><span class="status">Narrated</span> Voice-over by an AI voice with a warm Filipino English accent (ElevenLabs).</p>
 
     <div class="grid">
       <section class="panel" aria-labelledby="trTitle">
@@ -83,9 +93,6 @@
         <h2 id="dlTitle">Downloads</h2>
         <ul class="dl">
           <li><a href="media/explainer.mp4" download><span>Explainer MP4 (clean)</span><small>1920&times;1080 &middot; 45 s &middot; narrated</small></a></li>
-          <li><a href="media/explainer-open-captions.mp4" download><span>MP4 with burned-in captions</span><small>for social posts</small></a></li>
-          <li><a href="media/explainer.en.srt" download><span>Captions (SRT)</span><small>timed</small></a></li>
-          <li><a href="media/explainer.en.vtt" download><span>Captions (WebVTT)</span><small>web track</small></a></li>
           <li><a href="media/final-script.md" download><span>Final script &amp; narration timing</span><small>.md</small></a></li>
           <li><a href="media/poster.jpg" download><span>Poster thumbnail</span><small>1920&times;1080 JPG</small></a></li>
         </ul>
@@ -120,12 +127,6 @@
       document.querySelectorAll("#chapters button").forEach(function (b, i) { b.setAttribute("aria-current", String(i === ch)); });
     }
     ["play", "pause", "timeupdate", "seeked", "loadedmetadata", "ended"].forEach(function (ev) { v.addEventListener(ev, sync); });
-    $("ccBtn").addEventListener("click", function () {
-      var tr = v.textTracks && v.textTracks[0]; if (!tr) return;
-      var on = tr.mode !== "showing"; tr.mode = on ? "showing" : "hidden";
-      this.setAttribute("aria-pressed", String(on)); this.textContent = on ? "Captions on" : "Captions off";
-    });
-    if (v.textTracks && v.textTracks[0]) v.textTracks[0].mode = "showing";
     if (location.protocol === "file:") { var bk = document.querySelector("[data-zc-book]"); if (bk) bk.href = "https://zcsmartdigital.com/#book"; }
     sync();
   })();

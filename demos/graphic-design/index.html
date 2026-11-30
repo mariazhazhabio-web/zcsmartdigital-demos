@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphic Design Portfolio · Portfolio Demo by ZC Smart Digital</title>
+<meta name="description" content="Portfolio Demo by ZC Smart Digital: brand guidelines, social posts, ads, emails and infographics for three concept brands.">
+<link rel="icon" href="../_shared/zc-logo-64.png" type="image/png">
+<link rel="stylesheet" href="../_shared/demo-shell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: a designer's contact sheet. Work first, spec labels on everything, one cobalt accent. */
+  --paper:#F1F0EC; --surface:#FFFFFF; --ink:#16161A; --muted:#5B5B66; --muted-2:#C9C8C2; --line:#DAD8D1; --accent:#2F45D6;
+  --display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper:#121216; --surface:#1B1B21; --ink:#EDECE8; --muted:#A3A2AC; --muted-2:#4A4A55; --line:#2C2C35; --accent:#8C9BFF; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper:#121216; --surface:#1B1B21; --ink:#EDECE8; --muted:#A3A2AC; --muted-2:#4A4A55; --line:#2C2C35; --accent:#8C9BFF; color-scheme: dark; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+body { background:var(--paper); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.6; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+.mono, .spec, .eyebrow .mono { font-family:var(--mono); font-size:.8em; letter-spacing:.02em; }
+h1, h2, h3 { font-family:var(--display); text-wrap:balance; line-height:1.05; }
+h1 { font-size:clamp(2.6rem, 6.5vw, 5.4rem); font-weight:800; letter-spacing:-.03em; }
+h2 { font-size:clamp(2.2rem, 5vw, 4rem); font-weight:800; letter-spacing:-.025em; }
+h3 { font-size:1.35rem; font-weight:600; margin:56px 0 16px; letter-spacing:-.01em; }
+p { max-width:68ch; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:20px 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+.top nav { display:flex; gap:20px; flex-wrap:wrap; }
+.top nav a { color:var(--ink); text-decoration:none; }
+.top nav a:hover { color:var(--accent); }
+.name { font-family:var(--display); font-weight:800; font-size:1.15rem; }
+.notice { background:var(--ink); color:var(--paper); font-size:.88rem; padding:10px 0; }
+.notice strong { font-weight:600; }
+.hero { padding:64px 0 32px; display:grid; gap:28px; }
+.hero .lede { font-size:1.2rem; color:var(--muted); max-width:60ch; }
+.hero .lede b { color:var(--ink); font-weight:600; }
+.meta-row { display:flex; gap:28px; flex-wrap:wrap; font-family:var(--mono); font-size:.82rem; color:var(--muted); }
+.meta-row b { color:var(--ink); font-weight:500; display:block; font-size:1.6rem; font-family:var(--display); }
+.sheet { display:grid; grid-template-columns:repeat(12, 1fr); gap:8px; padding:12px; background:var(--surface); border:1px solid var(--line); margin:8px 0 72px; }
+.sheet-cell { position:relative; display:block; aspect-ratio:4/5; overflow:hidden; background:var(--paper); outline-offset:2px; }
+.sheet-cell img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
+.sheet-cell::after { content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:var(--brand); }
+.sheet-cell:hover img { transform:scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .sheet-cell img { transition:none; } }
+.process { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin:16px 0 0; counter-reset:step; }
+.process li { list-style:none; background:var(--surface); padding:18px 16px; font-size:.92rem; }
+.process li::before { counter-increment:step; content:"0" counter(step); font-family:var(--mono); font-size:.75rem; color:var(--accent); display:block; margin-bottom:6px; }
+.process b { display:block; font-family:var(--display); font-size:1.05rem; margin-bottom:2px; }
+.section-title { display:flex; align-items:baseline; gap:14px; border-top:2px solid var(--ink); padding-top:14px; margin-top:96px; }
+.section-title .mono { color:var(--muted); }
+.case { border-top:2px solid var(--ink); margin-top:110px; padding-top:22px; }
+.case-head h2 { position:relative; display:inline-block; }
+.case-head h2::after { content:""; display:block; height:8px; background:var(--brand); margin-top:10px; width:64px; }
+.eyebrow { font-size:.85rem; color:var(--muted); margin-bottom:12px; }
+.thesis { font-size:1.3rem; margin-top:18px; max-width:52ch; }
+.brief { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:32px; }
+.brief-item { background:var(--surface); padding:18px; }
+.brief dt { font-family:var(--mono); font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:6px; }
+.brief dd { font-size:.95rem; }
+.shot { background:var(--surface); border:1px solid var(--line); padding:10px; display:flex; flex-direction:column; gap:8px; }
+.shot img { width:100%; height:auto; display:block; background:var(--paper); }
+.shot figcaption { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:.85rem; }
+.shot .spec { color:var(--muted); }
+.gallery { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; align-items:start; }
+.gallery .wide { grid-column:span 2; }
+.gallery .email .scroller { height:clamp(320px, 42vw, 480px); overflow-y:auto; }
+.gallery .email img { display:block; }
+.two { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; }
+.dec { display:grid; gap:12px; padding-left:1.1em; }
+.dec li::marker { color:var(--brand); }
+.test-name { font-family:var(--mono); font-size:.85rem; color:var(--muted); margin-bottom:8px; }
+.sample { margin-top:18px; background:var(--surface); border:1px dashed var(--muted-2); padding:16px; }
+.flag { font-family:var(--mono); font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:8px; }
+.flag-inline { font-family:var(--mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); border:1px solid var(--line); padding:1px 5px; margin-left:4px; white-space:nowrap; }
+.chart { width:100%; height:auto; display:block; }
+.ch-lab { font-family:var(--mono); font-size:12px; fill:var(--muted); }
+.ch-val { font-family:var(--body); font-weight:600; font-size:13px; fill:var(--ink); font-variant-numeric:tabular-nums; }
+.ch-tick { font-family:var(--mono); font-size:11px; fill:var(--muted); }
+.ch-axis { stroke:var(--line); }
+.small { font-size:.9rem; color:var(--muted); margin-top:8px; }
+.table-wrap { overflow-x:auto; border:1px solid var(--line); background:var(--surface); }
+table { border-collapse:collapse; width:100%; font-size:.92rem; min-width:640px; }
+th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+thead th { font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:500; }
+tbody th { font-weight:600; }
+td.mono { font-size:.8rem; color:var(--muted); }
+td.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr:last-child th, tr:last-child td { border-bottom:0; }
+.files { margin-top:22px; font-size:.9rem; color:var(--muted); }
+.cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; margin-top:20px; }
+.panel { background:var(--surface); border:1px solid var(--line); padding:22px; }
+.panel h4 { font-family:var(--display); font-size:1.1rem; margin-bottom:8px; }
+.panel ul { padding-left:1.1em; display:grid; gap:6px; font-size:.93rem; }
+.formula { font-family:var(--mono); font-size:.85rem; background:var(--paper); padding:2px 6px; }
+footer { border-top:2px solid var(--ink); margin:120px 0 0; padding:28px 0 60px; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; font-size:.92rem; }
+@media (max-width: 860px) {
+  .two { grid-template-columns:1fr; gap:8px; }
+  .gallery { grid-template-columns:repeat(2, 1fr); }
+  .sheet { grid-template-columns:repeat(6, 1fr); }
+}
+@media (max-width: 420px) { .gallery { grid-template-columns:1fr; } .gallery .wide { grid-column:auto; } }
+</style>
+</head>
+<body>
+<header class="zc-shell" aria-label="ZC Smart Digital portfolio">
+  <a class="zc-back" href="/#portfolio" data-zc-back>&larr; Back to Demos</a>
+  <span class="zc-brand">ZC Smart Digital <b>&middot;</b> Graphic Design</span>
+  <span class="zc-labels"><span class="zc-label">Portfolio Demo</span><span class="zc-label zc-label--ghost">Concept brands</span></span>
+</header>
+<div class="notice"><div class="wrap"><strong>Concept portfolio.</strong> Dewlune, Harborline Residences and Nookly are fictional brands I created for this portfolio. None of this is client work, and every number is either a planning target or clearly marked illustrative sample data.</div></div>
+<div class="wrap">
+<div class="top">
+  <span class="name">Maria Zha-Zha C Bio · Graphic Designer</span>
+  <nav aria-label="Sections"><a href="#dewlune">Beauty</a><a href="#harborline">Real estate</a><a href="#nookly">E-commerce</a><a href="#ai">AI workflow</a><a href="#qa">QA</a><a href="#measure">Measurement</a></nav>
+</div>
+
+<section class="hero">
+  <h1>Three campaigns.<br>Twenty-four deliverables.<br>One system per brand.</h1>
+  <p class="lede">Performance design for social, paid, email and content: <b>brand guidelines, Instagram and Stories, A/B ad variations, lifecycle email and infographics</b>, built in editable layers, specced for each placement and planned against CTR, engagement and conversions.</p>
+  <div class="meta-row">
+    <div><b>3</b>fictional brands</div><div><b>24</b>artboards</div><div><b>6</b>placements per brand</div><div><b>33</b>reusable components</div><div><b>Figma + Express</b>editable sources</div>
+  </div>
+</section>
+<div class="sheet" aria-label="Contact sheet of campaign work"><a class="sheet-cell" href="#dewlune" style="--brand:#C9785F"><img src="img/dewlune-02-social-feed.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#dewlune" style="--brand:#C9785F"><img src="img/dewlune-04-ad-a-benefit.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#dewlune" style="--brand:#C9785F"><img src="img/dewlune-08-infographic.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#dewlune" style="--brand:#C9785F"><img src="img/dewlune-03-social-story.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#harborline" style="--brand:#B8925A"><img src="img/harborline-02-social-feed.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#harborline" style="--brand:#B8925A"><img src="img/harborline-04-ad-a-lifestyle.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#harborline" style="--brand:#B8925A"><img src="img/harborline-08-infographic.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#harborline" style="--brand:#B8925A"><img src="img/harborline-03-social-story.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#nookly" style="--brand:#FF6B35"><img src="img/nookly-02-social-feed.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#nookly" style="--brand:#FF6B35"><img src="img/nookly-04-ad-a-before-after.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#nookly" style="--brand:#FF6B35"><img src="img/nookly-08-infographic.jpg" alt="" loading="eager"></a><a class="sheet-cell" href="#nookly" style="--brand:#FF6B35"><img src="img/nookly-03-social-story.jpg" alt="" loading="eager"></a></div>
+
+<div class="section-title"><h3 style="margin:0">How I work</h3><span class="mono">six steps, every campaign</span></div>
+<ol class="process">
+  <li><b>Brief</b>Objective, audience, channel mix and the one KPI that decides success.</li>
+  <li><b>System</b>Colour, type and component rules on one board before any ad is made.</li>
+  <li><b>Hero + variants</b>Design the master once, then build A/B angles, not just recolours.</li>
+  <li><b>Resize</b>Every placement from the same components: 4:5, 9:16, 1:1, 1.91:1, 600px email.</li>
+  <li><b>QA</b>Two-pass check against specs, brand, legal and copy before handoff.</li>
+  <li><b>Learn</b>Read the results by creative angle and feed the winners into the next round.</li>
+</ol>
+
+
+<section class="case" id="dewlune" style="--brand:#C9785F;--brand-ink:#3B2430;--brand-soft:#F3D3C4">
+  <header class="case-head">
+    <p class="eyebrow"><span class="mono">Case study 01</span> · Beauty · skincare launch · fictional brand</p>
+    <h2>Dewlune</h2>
+    <p class="thesis">Launching a fragrance-free barrier serum to people whose skin reacts to almost everything.</p>
+  </header>
+  <dl class="brief"><div class="brief-item"><dt>Objective</dt><dd>Build launch awareness, then convert waitlist and cold audiences to a first order in launch week.</dd></div><div class="brief-item"><dt>Audience</dt><dd>24–38, sensitive or combination skin, ingredient-literate, discovers on Instagram and TikTok, wary of 12-step routines.</dd></div><div class="brief-item"><dt>Channels</dt><dd>Meta + TikTok paid social, organic feed and Stories, launch email to the waitlist, educational carousel.</dd></div><div class="brief-item"><dt>Primary KPI</dt><dd>First-order conversion rate; CTR and engagement rate as leading signals.</dd></div></dl>
+  <h3>Brand guidelines</h3>
+  <figure class="shot full"><img src="img/dewlune-01-brand-guidelines.jpg" alt="Brand board: logo, colour, type, voice, components"><figcaption><span>Brand board: logo, colour, type, voice, components</span><span class="spec">1600 × 1000</span></figcaption></figure>
+  <h3>Campaign assets</h3>
+  <div class="gallery"><figure class="shot "><img src="img/dewlune-02-social-feed.jpg" alt="Instagram feed post"><figcaption><span>Instagram feed post</span><span class="spec">1080 × 1350 · 4:5</span></figcaption></figure><figure class="shot "><img src="img/dewlune-04-ad-a-benefit.jpg" alt="Ad A · benefit-led"><figcaption><span>Ad A · benefit-led</span><span class="spec">1080 × 1080 · 1:1</span></figcaption></figure><figure class="shot "><img src="img/dewlune-05-ad-b-offer.jpg" alt="Ad B · offer-led"><figcaption><span>Ad B · offer-led</span><span class="spec">1080 × 1080 · 1:1</span></figcaption></figure><figure class="shot "><img src="img/dewlune-08-infographic.jpg" alt="Infographic"><figcaption><span>Infographic</span><span class="spec">1080 × 1350 · 4:5</span></figcaption></figure><figure class="shot tall"><img src="img/dewlune-03-social-story.jpg" alt="Story / Reel cover"><figcaption><span>Story / Reel cover</span><span class="spec">1080 × 1920 · 9:16</span></figcaption></figure><figure class="shot tall email"><div class="scroller" tabindex="0" aria-label="Launch email (scroll)"><img src="img/dewlune-07-email-launch.jpg" alt="Launch email (scroll)"></div><figcaption><span>Launch email (scroll)</span><span class="spec">600 px column</span></figcaption></figure><figure class="shot wide"><img src="img/dewlune-06-ad-landscape.jpg" alt="Link / display ad"><figcaption><span>Link / display ad</span><span class="spec">1200 × 628 · 1.91:1</span></figcaption></figure></div>
+  <div class="two">
+    <div>
+      <h3>Design decisions</h3>
+      <ul class="dec"><li>Lora italic carries the emotional half of every headline (“on repeat”, “reset”) so the brand voice survives even when the ad is skimmed at thumb speed.</li><li>Plum ink on cream gives 13.9:1 contrast. Clay is restricted to large type and accents because it fails AA at body size on cream.</li><li>The bottle is always dead-centre or bleeding off the right edge, so a viewer learns the product silhouette after two impressions.</li><li>Ingredient chips repeat across feed, ad and email. One claim system means legal review happens once and the creative can be resized freely.</li><li>The infographic explains the barrier with a brick-and-mortar metaphor rather than percentages, so there are no clinical claims to substantiate.</li></ul>
+    </div>
+    <div>
+      <h3>Variation test</h3>
+      <p class="test-name">Ad A (benefit-led, cream) vs Ad B (offer-led, plum)</p>
+      <p><strong>Hypothesis.</strong> For cold audiences, naming the symptom (“Red. Tight. Reactive?”) earns more clicks than a discount; for warm retargeting the offer should win on conversion rate.</p>
+      <div class="sample">
+        <p class="flag">Illustrative sample data. Not a real result.</p>
+        <svg class="chart" viewBox="0 0 520 210" role="img" aria-label="Illustrative sample A/B comparison"><text x="20" y="18" class="ch-lab">CTR %</text><line x1="20" y1="180" x2="240" y2="180" class="ch-axis"/><rect x="40" y="101.3" width="70" height="78.7" rx="3" fill="var(--muted-2)"/><text x="75" y="93.3" text-anchor="middle" class="ch-val">0.92</text><text x="75" y="198" text-anchor="middle" class="ch-tick">Ad A</text><rect x="140" y="68.0" width="70" height="112.0" rx="3" fill="#C9785F"/><text x="175" y="60.0" text-anchor="middle" class="ch-val">1.31</text><text x="175" y="198" text-anchor="middle" class="ch-tick">Ad B</text><text x="280" y="18" class="ch-lab">CVR %</text><line x1="280" y1="180" x2="500" y2="180" class="ch-axis"/><rect x="300" y="89.5" width="70" height="90.5" rx="3" fill="var(--muted-2)"/><text x="335" y="81.5" text-anchor="middle" class="ch-val">2.1</text><text x="335" y="198" text-anchor="middle" class="ch-tick">Ad A</text><rect x="400" y="68.0" width="70" height="112.0" rx="3" fill="#C9785F"/><text x="435" y="60.0" text-anchor="middle" class="ch-val">2.6</text><text x="435" y="198" text-anchor="middle" class="ch-tick">Ad B</text></svg>
+        <p class="small">If the sample held, Ad B would win on both metrics, so the next round would keep the plum offer layout and test two new headlines on it rather than redesign.</p>
+      </div>
+    </div>
+  </div>
+  <h3>Measurement plan</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>KPI</th><th>How it’s calculated</th><th>Planning target <span class="flag-inline">illustrative</span></th><th>What it tells the designer</th></tr></thead>
+    <tbody><tr><th scope="row">Link CTR</th><td class="mono">link clicks ÷ impressions</td><td class="num">≥ 1.0%</td><td>Is the thumb-stop + headline doing its job?</td></tr><tr><th scope="row">Engagement rate</th><td class="mono">(likes + comments + saves + shares) ÷ reach</td><td class="num">≥ 3%</td><td>Saves on the infographic signal useful education.</td></tr><tr><th scope="row">Landing CVR</th><td class="mono">purchases ÷ landing sessions</td><td class="num">≥ 2.5%</td><td>Does the ad promise match the product page?</td></tr><tr><th scope="row">Email CTR</th><td class="mono">unique clicks ÷ delivered</td><td class="num">≥ 3%</td><td>Hero + CTA hierarchy in a 600px column.</td></tr></tbody></table></div>
+  <p class="files">Editable files: <a href="https://www.figma.com/design/77N1PIFzQmnYleKx9rf2GX">Figma (native layers + components)</a> · <a href="https://new.express.adobe.com/id/urn:aaid:sc:AP:60f681ec-aefe-4269-a7ae-5d48c7dcfff6">Adobe Express document</a> · PNG exports in the download pack</p>
+</section>
+<section class="case" id="harborline" style="--brand:#B8925A;--brand-ink:#14263A;--brand-soft:#E7DCCB">
+  <header class="case-head">
+    <p class="eyebrow"><span class="mono">Case study 02</span> · Real estate · pre-selling launch · fictional brand</p>
+    <h2>Harborline Residences</h2>
+    <p class="thesis">Selling homes that don’t exist yet, which means selling the morning light, the commute and the floor plan instead.</p>
+  </header>
+  <dl class="brief"><div class="brief-item"><dt>Objective</dt><dd>Generate qualified leads for a pre-selling launch and move them to a booked private viewing.</dd></div><div class="brief-item"><dt>Audience</dt><dd>Upgraders 30–45 (often first family home) and investors 35–55 comparing payment terms.</dd></div><div class="brief-item"><dt>Channels</dt><dd>Meta lead ads, Google display, Stories with floor plans, a nurture email sequence after brochure download.</dd></div><div class="brief-item"><dt>Primary KPI</dt><dd>Cost per booked viewing; lead-form completion and lead-to-viewing rate as quality checks.</dd></div></dl>
+  <h3>Brand guidelines</h3>
+  <figure class="shot full"><img src="img/harborline-01-brand-guidelines.jpg" alt="Brand board: logo, colour, type, voice, components"><figcaption><span>Brand board: logo, colour, type, voice, components</span><span class="spec">1600 × 1000</span></figcaption></figure>
+  <h3>Campaign assets</h3>
+  <div class="gallery"><figure class="shot "><img src="img/harborline-02-social-feed.jpg" alt="Instagram feed post"><figcaption><span>Instagram feed post</span><span class="spec">1080 × 1350 · 4:5</span></figcaption></figure><figure class="shot "><img src="img/harborline-04-ad-a-lifestyle.jpg" alt="Ad A · lifestyle"><figcaption><span>Ad A · lifestyle</span><span class="spec">1080 × 1080 · 1:1</span></figcaption></figure><figure class="shot "><img src="img/harborline-05-ad-b-practical.jpg" alt="Ad B · practical"><figcaption><span>Ad B · practical</span><span class="spec">1080 × 1080 · 1:1</span></figcaption></figure><figure class="shot "><img src="img/harborline-08-infographic.jpg" alt="Infographic"><figcaption><span>Infographic</span><span class="spec">1080 × 1350 · 4:5</span></figcaption></figure><figure class="shot tall"><img src="img/harborline-03-social-story.jpg" alt="Story / Reel cover"><figcaption><span>Story / Reel cover</span><span class="spec">1080 × 1920 · 9:16</span></figcaption></figure><figure class="shot tall email"><div class="scroller" tabindex="0" aria-label="Lead-nurture email (scroll)"><img src="img/harborline-07-email-invite.jpg" alt="Lead-nurture email (scroll)"></div><figcaption><span>Lead-nurture email (scroll)</span><span class="spec">600 px column</span></figcaption></figure><figure class="shot wide"><img src="img/harborline-06-ad-landscape.jpg" alt="Link / display ad"><figcaption><span>Link / display ad</span><span class="spec">1200 × 628 · 1.91:1</span></figcaption></figure></div>
+  <div class="two">
+    <div>
+      <h3>Design decisions</h3>
+      <ul class="dec"><li>Navy, brass and sand read as “waterfront at dusk” and stay premium without the gold-foil clichés of the category.</li><li>Every number is specific and checkable (6-minute walk, 78 m², 12 amenities). The brand rule is specific over superlative.</li><li>Compliance is designed in: “artist’s impression” and a licence placeholder sit in a fixed footer slot on every format, so they are never forgotten.</li><li>The Story leads with a floor plan because, for pre-selling, the plan is the product. It gives the audience something to save and share with a partner.</li><li>The illustration is a vector stand-in. In production it would be swapped for the developer’s approved renders inside the same layout.</li></ul>
+    </div>
+    <div>
+      <h3>Variation test</h3>
+      <p class="test-name">Ad A (lifestyle) vs Ad B (practical: payment plans + facts)</p>
+      <p><strong>Hypothesis.</strong> Lifestyle wins the click; practical wins the qualified lead. Judge on cost per booked viewing, not CTR.</p>
+      <div class="sample">
+        <p class="flag">Illustrative sample data. Not a real result.</p>
+        <svg class="chart" viewBox="0 0 520 210" role="img" aria-label="Illustrative sample A/B comparison"><text x="20" y="18" class="ch-lab">CTR %</text><line x1="20" y1="180" x2="240" y2="180" class="ch-axis"/><rect x="40" y="68.0" width="70" height="112.0" rx="3" fill="var(--muted-2)"/><text x="75" y="60.0" text-anchor="middle" class="ch-val">0.85</text><text x="75" y="198" text-anchor="middle" class="ch-tick">Ad A</text><rect x="140" y="87.8" width="70" height="92.2" rx="3" fill="#B8925A"/><text x="175" y="79.8" text-anchor="middle" class="ch-val">0.7</text><text x="175" y="198" text-anchor="middle" class="ch-tick">Ad B</text><text x="280" y="18" class="ch-lab">Lead→viewing %</text><line x1="280" y1="180" x2="500" y2="180" class="ch-axis"/><rect x="300" y="105.3" width="70" height="74.7" rx="3" fill="var(--muted-2)"/><text x="335" y="97.3" text-anchor="middle" class="ch-val">18</text><text x="335" y="198" text-anchor="middle" class="ch-tick">Ad A</text><rect x="400" y="68.0" width="70" height="112.0" rx="3" fill="#B8925A"/><text x="435" y="60.0" text-anchor="middle" class="ch-val">27</text><text x="435" y="198" text-anchor="middle" class="ch-tick">Ad B</text></svg>
+        <p class="small">A classic split: A gets more clicks, B gets better leads. If the sample held, B scales and A stays in rotation as a top-of-funnel awareness asset.</p>
+      </div>
+    </div>
+  </div>
+  <h3>Measurement plan</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>KPI</th><th>How it’s calculated</th><th>Planning target <span class="flag-inline">illustrative</span></th><th>What it tells the designer</th></tr></thead>
+    <tbody><tr><th scope="row">Link CTR</th><td class="mono">link clicks ÷ impressions</td><td class="num">≥ 0.8%</td><td>Creative relevance to the audience segment.</td></tr><tr><th scope="row">Lead-form completion</th><td class="mono">submitted leads ÷ form opens</td><td class="num">≥ 12%</td><td>Does the ad set the right expectation for the form?</td></tr><tr><th scope="row">Lead → viewing</th><td class="mono">booked viewings ÷ leads</td><td class="num">≥ 20%</td><td>Lead quality: the number sales teams care about.</td></tr><tr><th scope="row">Cost per viewing</th><td class="mono">spend ÷ booked viewings</td><td class="num">set with client</td><td>The one number that decides the winner.</td></tr></tbody></table></div>
+  <p class="files">Editable files: <a href="https://www.figma.com/design/77N1PIFzQmnYleKx9rf2GX">Figma (native layers + components)</a> · <a href="https://new.express.adobe.com/id/urn:aaid:sc:AP:22c7a1d9-b315-4d4d-83fd-d88e419640c6">Adobe Express document</a> · PNG exports in the download pack</p>
+</section>
+<section class="case" id="nookly" style="--brand:#FF6B35;--brand-ink:#1B1B2F;--brand-soft:#FFE8A3">
+  <header class="case-head">
+    <p class="eyebrow"><span class="mono">Case study 03</span> · E-commerce · year-end sale · fictional brand</p>
+    <h2>Nookly</h2>
+    <p class="thesis">A sale campaign that raises basket size, not just clicks: every asset nudges toward the 3-bin bundle.</p>
+  </header>
+  <dl class="brief"><div class="brief-item"><dt>Objective</dt><dd>Drive year-end revenue at a healthy ROAS and lift average order value with a 3-bin bundle.</dd></div><div class="brief-item"><dt>Audience</dt><dd>Renters 25–40 in small apartments and busy parents; mobile-first shoppers who compare on price.</dd></div><div class="brief-item"><dt>Channels</dt><dd>Meta + TikTok prospecting and retargeting, shoppable Stories, abandoned-cart email, how-to content.</dd></div><div class="brief-item"><dt>Primary KPI</dt><dd>ROAS and AOV; CTR and cart-recovery rate as supporting metrics.</dd></div></dl>
+  <h3>Brand guidelines</h3>
+  <figure class="shot full"><img src="img/nookly-01-brand-guidelines.jpg" alt="Brand board: logo, colour, type, voice, components"><figcaption><span>Brand board: logo, colour, type, voice, components</span><span class="spec">1600 × 1000</span></figcaption></figure>
+  <h3>Campaign assets</h3>
+  <div class="gallery"><figure class="shot "><img src="img/nookly-02-social-feed.jpg" alt="Instagram feed post"><figcaption><span>Instagram feed post</span><span class="spec">1080 × 1350 · 4:5</span></figcaption></figure><figure class="shot "><img src="img/nookly-04-ad-a-before-after.jpg" alt="Ad A · before/after"><figcaption><span>Ad A · before/after</span><span class="spec">1080 × 1080 · 1:1</span></figcaption></figure><figure class="shot "><img src="img/nookly-05-ad-b-offer.jpg" alt="Ad B · offer-led"><figcaption><span>Ad B · offer-led</span><span class="spec">1080 × 1080 · 1:1</span></figcaption></figure><figure class="shot "><img src="img/nookly-08-infographic.jpg" alt="Infographic"><figcaption><span>Infographic</span><span class="spec">1080 × 1350 · 4:5</span></figcaption></figure><figure class="shot tall"><img src="img/nookly-03-social-story.jpg" alt="Story / Reel cover"><figcaption><span>Story / Reel cover</span><span class="spec">1080 × 1920 · 9:16</span></figcaption></figure><figure class="shot tall email"><div class="scroller" tabindex="0" aria-label="Abandoned-cart email (scroll)"><img src="img/nookly-07-email-cart.jpg" alt="Abandoned-cart email (scroll)"></div><figcaption><span>Abandoned-cart email (scroll)</span><span class="spec">600 px column</span></figcaption></figure><figure class="shot wide"><img src="img/nookly-06-ad-landscape.jpg" alt="Link / display ad"><figcaption><span>Link / display ad</span><span class="spec">1200 × 628 · 1.91:1</span></figcaption></figure></div>
+  <div class="two">
+    <div>
+      <h3>Design decisions</h3>
+      <ul class="dec"><li>Tangerine leads sale assets and paper/mint lead evergreen ones, so the account can switch out of sale mode by changing the background colour alone.</li><li>Ink on tangerine (6.3:1) instead of white (2.9:1). The loud colour stays loud and accessible.</li><li>The before/after ad sells the outcome; the offer ad sells the maths ($42 → $29). That gives two angles on one bundle.</li><li>The cart email shows the customer’s real basket, then makes a bundle suggestion with the saving stated in dollars.</li><li>The 18px radius on every component echoes the product. Even the price tags look like bins.</li></ul>
+    </div>
+    <div>
+      <h3>Variation test</h3>
+      <p class="test-name">Ad A (before/after) vs Ad B (bundle offer)</p>
+      <p><strong>Hypothesis.</strong> Before/after wins attention; the explicit bundle price converts better and raises AOV. Judge on revenue per 1,000 impressions.</p>
+      <div class="sample">
+        <p class="flag">Illustrative sample data. Not a real result.</p>
+        <svg class="chart" viewBox="0 0 520 210" role="img" aria-label="Illustrative sample A/B comparison"><text x="20" y="18" class="ch-lab">CTR %</text><line x1="20" y1="180" x2="240" y2="180" class="ch-axis"/><rect x="40" y="68.0" width="70" height="112.0" rx="3" fill="var(--muted-2)"/><text x="75" y="60.0" text-anchor="middle" class="ch-val">1.6</text><text x="75" y="198" text-anchor="middle" class="ch-tick">Ad A</text><rect x="140" y="96.0" width="70" height="84.0" rx="3" fill="#FF6B35"/><text x="175" y="88.0" text-anchor="middle" class="ch-val">1.2</text><text x="175" y="198" text-anchor="middle" class="ch-tick">Ad B</text><text x="280" y="18" class="ch-lab">CVR %</text><line x1="280" y1="180" x2="500" y2="180" class="ch-axis"/><rect x="300" y="93.3" width="70" height="86.7" rx="3" fill="var(--muted-2)"/><text x="335" y="85.3" text-anchor="middle" class="ch-val">2.4</text><text x="335" y="198" text-anchor="middle" class="ch-tick">Ad A</text><rect x="400" y="68.0" width="70" height="112.0" rx="3" fill="#FF6B35"/><text x="435" y="60.0" text-anchor="middle" class="ch-val">3.1</text><text x="435" y="198" text-anchor="middle" class="ch-tick">Ad B</text></svg>
+        <p class="small">If the sample held, A would feed retargeting pools and B would close them. The next test would merge them: before/after visual with the bundle price as a sticker.</p>
+      </div>
+    </div>
+  </div>
+  <h3>Measurement plan</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>KPI</th><th>How it’s calculated</th><th>Planning target <span class="flag-inline">illustrative</span></th><th>What it tells the designer</th></tr></thead>
+    <tbody><tr><th scope="row">Link CTR</th><td class="mono">link clicks ÷ impressions</td><td class="num">≥ 1.2%</td><td>Thumb-stop power of the visual.</td></tr><tr><th scope="row">CVR</th><td class="mono">orders ÷ sessions</td><td class="num">≥ 2.8%</td><td>Offer clarity carried from ad to product page.</td></tr><tr><th scope="row">AOV</th><td class="mono">revenue ÷ orders</td><td class="num">+15% vs baseline</td><td>Is the bundle message landing?</td></tr><tr><th scope="row">ROAS</th><td class="mono">revenue ÷ ad spend</td><td class="num">set with client</td><td>The deciding number for scale.</td></tr></tbody></table></div>
+  <p class="files">Editable files: <a href="https://www.figma.com/design/77N1PIFzQmnYleKx9rf2GX">Figma (native layers + components)</a> · <a href="https://new.express.adobe.com/id/urn:aaid:sc:AP:3efa7884-40d7-4c9b-83d5-23c3c2ade521">Adobe Express document</a> · PNG exports in the download pack</p>
+</section>
+
+<section id="ai">
+<div class="section-title"><h2 style="font-size:clamp(1.8rem,4vw,2.8rem)">AI-assisted workflow</h2></div>
+<p style="margin-top:16px">I use AI to get through more volume, and keep a person accountable for every decision that touches the brand or a claim. For this portfolio, AI tooling helped write and lay out the files and convert them into editable Figma and Adobe Express layers. Every artboard was reviewed by eye before export.</p>
+<div class="table-wrap" style="margin-top:20px"><table>
+<thead><tr><th>Stage</th><th>Where AI helps</th><th>Human checkpoint</th></tr></thead>
+<tbody>
+<tr><th scope="row">Briefing</th><td>Summarise client docs, list audience pains, draft 20+ headline angles per persona.</td><td>Pick 3–4 angles that are on-brand and provable; drop anything that implies a claim.</td></tr>
+<tr><th scope="row">Concepting</th><td>Generate mood references and layout permutations; draft copy variants to character limits.</td><td>Choose the direction; nothing generated ships without a redraw in the brand system.</td></tr>
+<tr><th scope="row">Imagery</th><td>Generative fill/expand to extend backgrounds for new ratios; remove backgrounds; upscale.</td><td>Products, people and property renders are never generated. Real, approved assets only.</td></tr>
+<tr><th scope="row">Production</th><td>Batch resizes, auto-layout, scripted exports and file naming across 10+ placements.</td><td>Check every resize for safe zones, crops and legibility at phone size.</td></tr>
+<tr><th scope="row">QA</th><td>Spell/grammar pass, contrast checks, a checklist diff against the spec sheet.</td><td>Final read-through by a person; legal lines checked against the source of truth.</td></tr>
+<tr><th scope="row">Learning</th><td>Tag creatives by angle and format, then summarise performance exports by tag.</td><td>Decide what to test next; avoid over-reading small samples.</td></tr>
+</tbody></table></div>
+<p class="small">I adapt to in-house AI tooling and guardrails; the human checkpoints above stay the same whatever the tool.</p>
+</section>
+
+<section id="qa">
+<div class="section-title"><h2 style="font-size:clamp(1.8rem,4vw,2.8rem)">Quality assurance</h2><span class="mono">target: zero avoidable errors, zero late files</span></div>
+<div class="cols">
+  <div class="panel"><h4>Spec pass</h4><ul>
+    <li>Correct canvas per placement (4:5 feed, 9:16 Story with top 250px / bottom 340px kept clear, 1.91:1 link).</li>
+    <li>Text legible at phone size; headline ≤ 7 words on paid social.</li>
+    <li>Email built for a 600px column, CTA above the fold, alt text written, dark-mode check.</li>
+    <li>Export format, colour profile (sRGB), size limits and file naming match the platform.</li></ul></div>
+  <div class="panel"><h4>Brand + legal pass</h4><ul>
+    <li>Colours and type styles only from the brand board; contrast AA or better.</li>
+    <li>Every claim traceable to a source; offer terms, codes and dates match the brief.</li>
+    <li>Category rules: “artist’s impression” and licence lines for property, no medical claims for skincare.</li>
+    <li>Logo clear space and minimum size respected on every format.</li></ul></div>
+  <div class="panel"><h4>Delivery pass</h4><ul>
+    <li>Proofread twice: once in layout, once in the exported file.</li>
+    <li>Links and UTMs checked on the live landing page.</li>
+    <li>Source files organised: one page per client, named frames, shared components.</li>
+    <li>Due dates tracked per task; anything at risk is flagged a day early, not on the day.</li></ul></div>
+</div>
+</section>
+
+<section id="measure">
+<div class="section-title"><h2 style="font-size:clamp(1.8rem,4vw,2.8rem)">Measuring creative</h2></div>
+<p style="margin-top:16px">Designers don’t own the media budget, but the creative is usually the biggest lever on results. I read performance by creative angle, so the next round is designed from evidence.</p>
+<div class="cols">
+  <div class="panel"><h4>CTR</h4><p><span class="formula">clicks ÷ impressions</span></p><p class="small">Tests the thumb-stop and the promise. Low CTR → change the visual or headline, not the colour of the button.</p></div>
+  <div class="panel"><h4>Engagement rate</h4><p><span class="formula">engagements ÷ reach</span></p><p class="small">Weight saves and shares above likes. They show the content was useful, which is the job of infographics.</p></div>
+  <div class="panel"><h4>Conversion rate</h4><p><span class="formula">conversions ÷ clicks or sessions</span></p><p class="small">Tests whether the ad and landing page tell the same story. High CTR + low CVR = a promise the page doesn’t keep.</p></div>
+</div>
+<div class="panel" style="margin-top:20px"><h4>Testing rules I follow</h4><ul>
+  <li>Change one variable per test (angle, visual or offer) so the result means something.</li>
+  <li>Decide the winning metric before launch: cost per booked viewing for Harborline, ROAS for Nookly, first-order CVR for Dewlune.</li>
+  <li>Wait for enough volume before calling it; the samples in these case studies are illustrative only.</li>
+  <li>Keep a creative log (angle, format, result) so learnings carry across clients.</li></ul></div>
+</section>
+
+<footer>
+  <div><span class="name">Maria Zha-Zha C Bio</span> · Graphic Designer · ZC Smart Digital<br>mariazhazhabio@gmail.com · <a href="https://zcsmartdigital.com/">zcsmartdigital.com</a> · <a href="/#contact">Book a free consultation</a></div>
+</footer>
+</div>
+<script src="../_shared/demo-shell.js"></script>
+</body>
+</html>

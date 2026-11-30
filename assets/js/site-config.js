@@ -40,10 +40,11 @@ window.ZC_CONFIG = {
      Free options:
        Web3Forms  -> endpoint "https://api.web3forms.com/submit", accessKey from web3forms.com
        Formspree  -> endpoint "https://formspree.io/f/XXXXXXX", accessKey ""
-     Until an endpoint is set, the form explains it is not yet connected. */
+     Until an endpoint is set, the form explains it is not yet connected.
+     Connected to Web3Forms (free plan). The access key is public by design. */
   form: {
-    endpoint: "",
-    accessKey: "",
+    endpoint: "https://api.web3forms.com/submit",
+    accessKey: "0a08d226-4f57-41b5-af71-d63faab54706",
     subject: "New inquiry from zcsmartdigital.com"
   },
 
@@ -58,10 +59,10 @@ window.ZC_CONFIG = {
 
   /* ---------- Company introduction video ----------
      Plays in the branded pop-up player when visitors click "Watch Intro".
-     Put the file in assets/video/ with exactly this name, or change the path.
+     The video is hosted with the portfolio demos (/demos/intro/).
      A YouTube/Vimeo link also works. Leave empty to show "Coming soon". */
-  introVideo: "", // e.g. "assets/video/ZC_Smart_Digital_Introduction.mp4" once the file is uploaded
-  introPoster: "assets/video/intro-poster.jpg",   // cover image shown before playback
+  introVideo: "/demos/intro/media/zc-smart-digital-intro.mp4",
+  introPoster: "/demos/intro/media/poster.jpg",   // cover image shown before playback
 
   /* ---------- Website development pricing ----------
      price: shown large, e.g. "₱15,000" or "$299". Use "Custom quote" if you prefer.
@@ -116,3 +117,90 @@ window.ZC_CONFIG = {
     }
   ]
 };
+
+/* ---------- Intro video pop-up size ----------
+   Keeps the "Watch Intro" player compact on large screens (full screen still works). */
+(function () {
+  try {
+    var s = document.createElement("style");
+    s.textContent = "#video-modal .modal-panel{width:min(760px,100%)}" +
+      /* Portfolio cards: white card, full thumbnail on top, bold title below */
+      "#portfolio .work{background:#fff;border:0;border-radius:22px;box-shadow:0 22px 44px -22px rgba(0,0,0,.75)}" +
+      "#portfolio .work .work-shot{border-radius:22px 22px 0 0;overflow:hidden}" +
+      "#portfolio .work img{height:auto;aspect-ratio:16/10;object-fit:cover}" +
+      "#portfolio .work-body{padding:1.35rem 1.5rem 1.6rem}" +
+      "#portfolio .work-body h3{color:#0b1640;font-family:Poppins,\"Segoe UI\",sans-serif;font-weight:800;font-size:1.3rem;line-height:1.2;letter-spacing:-.01em;margin:.55rem 0 .5rem}" +
+      "#portfolio .work-body p{color:#4a5368;font-size:.98rem;line-height:1.55}" +
+      "#portfolio .work .tag{color:#1d4ed8;border-color:rgba(29,78,216,.35);background:#eef3ff}";
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
+
+/* ---------- Portfolio thumbnails: always load the current version ---------- */
+(function () {
+  var V = "2026-11-28";
+  function bump() {
+    try {
+      var imgs = document.querySelectorAll('#portfolio img[src*="/demos/_cards/"]');
+      for (var i = 0; i < imgs.length; i++) {
+        var src = imgs[i].getAttribute("src").split("?")[0];
+        imgs[i].setAttribute("src", src + "?v=" + V);
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bump); else bump();
+})();
+
+/* ---------- Back to top button ---------- */
+(function () {
+  function init() {
+    if (document.getElementById("zcToTop") || !document.body) return;
+    var css = document.createElement("style");
+    css.textContent =
+      "#zcToTop{position:fixed;right:20px;bottom:20px;z-index:150;width:52px;height:52px;border-radius:50%;" +
+      "display:grid;place-items:center;background:linear-gradient(135deg,#F6C744,#D4A63A);color:#0B1640;" +
+      "box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);text-decoration:none;" +
+      "opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}" +
+      "#zcToTop.show{opacity:1;transform:none;pointer-events:auto}" +
+      "#zcToTop:hover{transform:translateY(-3px)}" +
+      "#zcToTop:focus-visible{outline:3px solid #fff;outline-offset:3px}" +
+      "@media (max-width:600px){#zcToTop{right:14px;bottom:14px;width:46px;height:46px}}" +
+      "@media (prefers-reduced-motion:reduce){#zcToTop{transition:none}}";
+    document.head.appendChild(css);
+    var b = document.createElement("a");
+    b.id = "zcToTop"; b.href = "#"; b.title = "Back to top";
+    b.setAttribute("aria-label", "Back to top");
+    b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      setTimeout(function () { if ((window.scrollY || document.documentElement.scrollTop) > 40) { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 0); document.documentElement.style.scrollBehavior = ""; } }, 1600);
+      var first = document.querySelector("a[href], button"); if (first && first !== b) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (x) {} }, 400);
+    });
+    document.body.appendChild(b);
+    function update() { b.classList.toggle("show", (window.scrollY || document.documentElement.scrollTop) > 400); }
+    window.addEventListener("scroll", update, { passive: true }); update();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+/* ---------- Home link: scroll to the very top (the header is sticky, so "#top" alone doesn't move) ---------- */
+(function () {
+  function goTop() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    setTimeout(function () { if ((window.scrollY || document.documentElement.scrollTop) > 40) { document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, 0); document.documentElement.style.scrollBehavior = ""; } }, 1600);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#top"], a[href="#home"]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (x) {}
+    goTop();
+    setTimeout(function () {
+      if (document.body.classList.contains("nav-open")) { var t = document.querySelector(".nav-toggle"); if (t) t.click(); }
+    }, 0);
+  });
+  if (/^#(top|home)$/.test(location.hash)) window.addEventListener("load", function () { window.scrollTo(0, 0); });
+})();
