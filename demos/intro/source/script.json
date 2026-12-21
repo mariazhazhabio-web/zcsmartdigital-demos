@@ -1,0 +1,212 @@
+{
+ "title": "ZC Smart Digital: Company Introduction",
+ "duration_s": 71.65,
+ "note": "Fitted to Mel's narration (ElevenLabs 'Mel - Warm & Conversational', natural pace, 0.4 s lead-in). 'warp' maps video time to the animation timeline.",
+ "warp": [
+  [
+   0,
+   0
+  ],
+  [
+   0.4,
+   0.5
+  ],
+  [
+   3.9,
+   0.7
+  ],
+  [
+   4.75,
+   1.6
+  ],
+  [
+   6.6,
+   2.6
+  ],
+  [
+   8.83,
+   6.0
+  ],
+  [
+   11.14,
+   9.9
+  ],
+  [
+   12.7,
+   11.3
+  ],
+  [
+   14.19,
+   12.2
+  ],
+  [
+   15.73,
+   13.1
+  ],
+  [
+   16.8,
+   15.3
+  ],
+  [
+   22.81,
+   21.4
+  ],
+  [
+   26.46,
+   25.5
+  ],
+  [
+   29.1,
+   28.3
+  ],
+  [
+   32.81,
+   32.2
+  ],
+  [
+   37.18,
+   37.0
+  ],
+  [
+   41.1,
+   41.5
+  ],
+  [
+   45.47,
+   46.3
+  ],
+  [
+   47.8,
+   49.5
+  ],
+  [
+   50.9,
+   53.5
+  ],
+  [
+   52.65,
+   54.6
+  ],
+  [
+   53.6,
+   55.8
+  ],
+  [
+   54.51,
+   57.0
+  ],
+  [
+   55.23,
+   58.2
+  ],
+  [
+   55.85,
+   59.2
+  ],
+  [
+   56.87,
+   59.6
+  ],
+  [
+   59.59,
+   61.4
+  ],
+  [
+   60.3,
+   61.5
+  ],
+  [
+   61.4,
+   62.6
+  ],
+  [
+   62.76,
+   64.8
+  ],
+  [
+   65.36,
+   68.4
+  ],
+  [
+   71.65,
+   75.0
+  ]
+ ],
+ "cues": [
+  {
+   "start": 0.4,
+   "end": 8.58,
+   "text": "Every business today is expected to be online, fast and always responsive."
+  },
+  {
+   "start": 8.83,
+   "end": 10.94,
+   "text": "That's a lot to manage on your own."
+  },
+  {
+   "start": 11.14,
+   "end": 16.75,
+   "text": "Meet ZC Smart Digital: smart solutions, intelligent automation, global results."
+  },
+  {
+   "start": 16.8,
+   "end": 22.55,
+   "text": "We bring artificial intelligence, creative technology and practical marketing together under one roof."
+  },
+  {
+   "start": 22.81,
+   "end": 26.18,
+   "text": "We plan and run your digital marketing and advertising,"
+  },
+  {
+   "start": 26.46,
+   "end": 29.05,
+   "text": "create AI-powered videos and content,"
+  },
+  {
+   "start": 29.1,
+   "end": 32.61,
+   "text": "and build fast, mobile-friendly websites and web apps."
+  },
+  {
+   "start": 32.81,
+   "end": 37.0,
+   "text": "We automate repetitive work with AI chatbots and smart workflows."
+  },
+  {
+   "start": 37.18,
+   "end": 40.92,
+   "text": "Our virtual assistants keep your inbox and calendar on track,"
+  },
+  {
+   "start": 41.1,
+   "end": 45.26,
+   "text": "while lead generation and property sourcing bring you new opportunities."
+  },
+  {
+   "start": 45.47,
+   "end": 47.75,
+   "text": "We train your team with online courses,"
+  },
+  {
+   "start": 47.8,
+   "end": 50.69,
+   "text": "and turn your data into clear business reports."
+  },
+  {
+   "start": 50.9,
+   "end": 59.37,
+   "text": "Our process is simple: discover, plan, build, launch and grow, with clear communication at every step."
+  },
+  {
+   "start": 59.59,
+   "end": 65.03,
+   "text": "Whether you're a local business or an international brand, we're one dependable digital partner."
+  },
+  {
+   "start": 65.36,
+   "end": 69.05,
+   "text": "Book a free consultation at zcsmartdigital.com."
+  }
+ ]
+}

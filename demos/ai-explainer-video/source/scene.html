@@ -33,7 +33,7 @@
 </style>
 </head>
 <body>
-<div id="stage"></div>
+<div id="stage"><div id="layer"></div><img id="logoMark" src="zc-logo-1024.png" alt="" style="position:absolute;left:58px;top:40px;width:64px;height:64px"><img id="logoBig" src="zc-logo-1024.png" alt="" style="position:absolute;left:830px;top:95px;width:260px;height:260px;opacity:0;filter:drop-shadow(0 0 36px rgba(212,166,58,.35))"></div>
 <script>
 var CUES = null; // filled from script.json when previewing with captions (render tool passes ?captions=0)
 var DUR = 42; // length of the animation timeline (before warping)
@@ -133,16 +133,17 @@ function scene5(t){ // 28 – 35.2 weekly report
 function scene6(t){ // 35 – 42 CTA
   var o=fade(t,35,35.8); if(o<=0) return '';
   var b=easeOut(prog(t,36.4,37.4)), pulse=1+.025*Math.sin(Math.max(0,t-37.4)*5);
-  return '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;'+S(o)+'">'+
-    '<div class="h1" style="font-size:104px">Get your time <em>back.</em></div>'+
-    '<p class="p" style="margin-top:22px">Managed virtual assistants for small businesses</p>'+
-    '<div style="margin-top:60px;'+S(b)+T(0,(1-b)*40,pulse)+'"><span class="btn"><svg width="44" height="44" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="#0B1F3A" stroke-width="2.4"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#0B1F3A" stroke-width="2.4" stroke-linecap="round"/></svg>Book a Free Consultation</span></div>'+
-    '<div style="margin-top:58px;font-size:56px;font-weight:700;letter-spacing:.02em;'+S(fade(t,37.6,38.3))+'">zcsmartdigital<span class="gold">.com</span></div></div>';
+  return '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:250px;box-sizing:border-box;'+S(o)+'">'+
+    '<div class="h1" style="font-size:92px">Get your time <em>back.</em></div>'+
+    '<p class="p" style="margin-top:16px">Managed virtual assistants for small businesses</p>'+
+    '<div style="margin-top:40px;'+S(b)+T(0,(1-b)*40,pulse)+'"><span class="btn"><svg width="44" height="44" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="#0B1F3A" stroke-width="2.4"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#0B1F3A" stroke-width="2.4" stroke-linecap="round"/></svg>Book a Free Consultation</span></div>'+
+    '<div style="margin-top:44px;font-size:52px;font-weight:700;letter-spacing:.02em;'+S(fade(t,37.6,38.3))+'">zcsmartdigital<span class="gold">.com</span></div></div>';
 }
 function captionAt(t){ if(!CUES) return ''; for(var i=0;i<CUES.length;i++){var c=CUES[i]; if(t>=c.start&&t<c.end) return '<div class="abs cap">'+c.text+'</div>';} return ''; }
 function render(vt){
   var t=warpT(vt);
-  document.getElementById('stage').innerHTML='<div class="abs mark"><i>ZC</i>ZC Smart Digital</div>'+scene1(t)+scene2(t)+scene3(t)+scene4(t)+scene5(t)+scene6(t)+captionAt(vt);
+  document.getElementById('layer').innerHTML='<div class="abs mark" style="left:136px">ZC Smart Digital</div>'+scene1(t)+scene2(t)+scene3(t)+scene4(t)+scene5(t)+scene6(t)+captionAt(vt);
+  var lb=document.getElementById('logoBig'), lo=fade(t,35.2,35.9); lb.style.opacity=lo.toFixed(3); lb.style.transform='scale('+(.85+.15*easeOut(prog(t,35.2,36.2))).toFixed(3)+')';
 }
 window.render=render; window.DUR=DUR;
 // interactive preview (Space = play/pause, R = restart)

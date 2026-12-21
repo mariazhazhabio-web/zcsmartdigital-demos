@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wingora: Flying Adventure · Mobile Game by ZC Smart Digital</title>
+<meta name="description" content="Wingora is a magical flying game for Android built by ZC Smart Digital: 10 worlds, 24 collectible creatures and 8 game modes.">
+<link rel="icon" href="img/wingora-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../_shared/demo-shell.css">
+<style>
+:root{--sky1:#2b1466;--sky2:#6a3fb5;--pink:#f7a8c4;--gold:#ffc93c;--teal:#22c1b0;--ink:#1a0c3d;--card:#ffffff14;--line:#ffffff24;--text:#f4eeff;--muted:#cbbfe8}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#1b0b47 0%,#2b1466 40%,#3a1a78 100%);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--gold)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0}
+.hero{position:relative;overflow:hidden;background:url(img/wingora-scene.webp) 70% center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,55,.95) 0%,rgba(20,8,55,.82) 38%,rgba(20,8,55,.15) 72%,rgba(20,8,55,0) 100%)}
+.hero .wrap{position:relative;padding:72px 20px 84px;min-height:520px;display:flex;flex-direction:column;justify-content:center}
+.brandrow{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.brandrow img{width:84px;height:84px;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 span{color:var(--gold)}
+.hero p.lede{max-width:520px;font-size:1.15rem;color:#e9e0ff;margin:16px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none}
+.btn-gold{background:linear-gradient(135deg,#ffe58a,#ff9f1c);color:#3a1a00;box-shadow:0 10px 24px rgba(255,159,28,.35)}
+.btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-42px auto 0;position:relative;z-index:2}
+.stat{background:#fff;color:var(--ink);border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 18px 36px -18px rgba(0,0,0,.6)}
+.stat b{display:block;font-size:2rem;line-height:1;color:#6a3fb5;font-family:"Trebuchet MS",sans-serif}
+.stat span{font-size:.9rem;color:#4a3d6b;font-weight:600}
+section{padding:64px 0 8px}
+.sec-head{margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin-top:6px}
+.sec-head p{color:var(--muted);max-width:640px;margin:10px 0 0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tile h3{font-size:1.1rem;margin-bottom:6px}
+.tile p{margin:0;color:var(--muted);font-size:.93rem}
+.world{position:relative;overflow:hidden;padding-top:62px}
+.world::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:var(--c);opacity:.9}
+.world .n{position:absolute;top:12px;left:16px;font-weight:800;font-size:.8rem;letter-spacing:.12em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.mode{border-left:5px solid var(--c)}
+.coll h3{display:flex;align-items:center;gap:8px}
+.coll ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.coll li{font-size:.82rem;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.coll li.L{border-color:#ffc93c;color:#ffe58a}.coll li.E{border-color:#b47cff;color:#dcc4ff}.coll li.R{border-color:#22c1b0;color:#9ff3e8}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.built li{margin:0 0 8px}
+.cta{margin:64px 0 72px;background:linear-gradient(135deg,#6a3fb5,#f7a8c4);border-radius:24px;padding:36px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;color:#1a0c3d}
+.cta h2{font-size:1.9rem}
+.cta p{margin:6px 0 0;max-width:560px}
+.cta .btn-dark{background:#1a0c3d;color:#fff}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.g5{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.g2,.g3{grid-template-columns:1fr}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(20,8,55,.55),rgba(20,8,55,.92))}.hero .wrap{padding:48px 20px 76px;min-height:0}.brandrow img{width:64px;height:64px}.cta{padding:26px}}
+@media (prefers-reduced-motion:no-preference){.brandrow img{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<header class="zc-shell" aria-label="ZC Smart Digital portfolio">
+  <a class="zc-back" href="/#portfolio" data-zc-back>&larr; Back to Demos</a>
+  <span class="zc-brand">ZC Smart Digital <b>&middot;</b> Game Development</span>
+  <span class="zc-labels"><span class="zc-label">Mobile Game</span><span class="zc-label zc-label--ghost">Android</span></span>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div class="brandrow"><img src="img/wingora-icon.svg" alt="Wingora app icon" width="84" height="84"><span class="eyebrow">Original mobile game</span></div>
+    <h1>Wingora<br><span>Flying Adventure</span></h1>
+    <p class="lede">Choose a magical winged creature and fly through ten enchanted realms, dodging hazards, collecting coins and gems, and evolving your flyer from Hatchling to Legend.</p>
+    <div class="chips"><span class="chip">Android</span><span class="chip">Built with Godot</span><span class="chip">Family-friendly</span><span class="chip">Designed &amp; developed by ZC Smart Digital</span></div>
+    <div class="btns">
+      <a class="btn btn-gold" href="/#contact">Ask for early access</a>
+      <a class="btn btn-ghost" href="#modes">See the game modes</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>10</b><span>Magical worlds</span></div>
+    <div class="stat"><b>24</b><span>Collectible creatures</span></div>
+    <div class="stat"><b>8</b><span>Game modes</span></div>
+    <div class="stat"><b>50</b><span>Adventure levels</span></div>
+  </div>
+
+  <section aria-labelledby="worlds-h">
+    <div class="sec-head"><span class="eyebrow">The realms</span><h2 id="worlds-h">Ten worlds to fly through</h2><p>Each world has its own painted backdrop, obstacle set, floating hazard and music, all drawn and composed by the game itself.</p></div>
+    <div class="grid g5">
+      <div class="tile world" style="--c:#6a3fb5"><span class="n">01</span><h3>Enchanted Forest</h3><p>Lantern trees, glowing mushrooms and whispering waterfalls.</p></div>
+      <div class="tile world" style="--c:#8fd0ff"><span class="n" style="color:#1a0c3d;text-shadow:none">02</span><h3>Kingdom in the Clouds</h3><p>Floating castles and sky bridges above a sea of clouds.</p></div>
+      <div class="tile world" style="--c:#c0392b"><span class="n">03</span><h3>Volcanic Realm</h3><p>Lava rivers and roaring fire pillars under a crimson sky.</p></div>
+      <div class="tile world" style="--c:#8fc7ff"><span class="n" style="color:#1a0c3d;text-shadow:none">04</span><h3>Frozen Wonderland</h3><p>Ice castles, snowstorms and dangling icicles.</p></div>
+      <div class="tile world" style="--c:#5a2fa0"><span class="n">05</span><h3>Crystal Caverns</h3><p>Glowing crystals and gems that hum in the dark.</p></div>
+      <div class="tile world" style="--c:#0b6f8f"><span class="n">06</span><h3>Underwater Kingdom</h3><p>Magical bubbles, coral castles and sunken ruins.</p></div>
+      <div class="tile world" style="--c:#e07a5f"><span class="n">07</span><h3>Mystic Desert</h3><p>Ancient temples, sandstorms and floating ruins.</p></div>
+      <div class="tile world" style="--c:#3b1f8a"><span class="n">08</span><h3>Celestial Galaxy</h3><p>Planets, nebulae, asteroid fields and cosmic portals.</p></div>
+      <div class="tile world" style="--c:#ff8fc4"><span class="n" style="color:#1a0c3d;text-shadow:none">09</span><h3>Candy Wonderland</h3><p>Chocolate mountains and lollipop forests.</p></div>
+      <div class="tile world" style="--c:#5b6a7a"><span class="n">10</span><h3>Forgotten Kingdom</h3><p>Crumbling castles and misty autumn forests.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="creatures-h">
+    <div class="sec-head"><span class="eyebrow">The flyers</span><h2 id="creatures-h">24 creatures to collect and evolve</h2><p>Every creature has its own flight feel, a gentle special ability and lore pages to unlock, and every one can be earned through play.</p></div>
+    <div class="grid g2">
+      <div class="tile coll"><h3>Dragons</h3><ul><li>Ember Dragon</li><li class="R">Frost Dragon</li><li class="R">Thunder Dragon</li><li class="E">Crystal Dragon</li><li class="E">Shadow Dragon</li><li class="L">Celestial Dragon</li></ul></div>
+      <div class="tile coll"><h3>Fairies</h3><ul><li class="R">Forest Fairy</li><li class="R">Moonlight Fairy</li><li class="R">Blossom Fairy</li><li class="E">Crystal Fairy</li><li class="L">Aurora Fairy</li></ul></div>
+      <div class="tile coll"><h3>Phoenixes</h3><ul><li class="E">Flame Phoenix</li><li class="E">Golden Phoenix</li><li class="E">Ice Phoenix</li><li class="L">Cosmic Phoenix</li><li class="L">Rainbow Phoenix</li></ul></div>
+      <div class="tile coll"><h3>Magical friends</h3><ul><li>Cloud Bunny</li><li class="R">Winged Fox</li><li class="R">Enchanted Butterfly</li><li class="R">Winged Cat</li><li class="E">Flying Turtle</li><li class="E">Star Owl</li><li class="E">Sky Griffin</li><li class="L">Flying Unicorn</li></ul></div>
+    </div>
+    <div class="legend" aria-label="Rarity key"><span><i style="background:#fff"></i>Common</span><span><i style="background:#22c1b0"></i>Rare</span><span><i style="background:#b47cff"></i>Epic</span><span><i style="background:#ffc93c"></i>Legendary</span></div>
+  </section>
+
+  <section id="modes" aria-labelledby="modes-h">
+    <div class="sec-head"><span class="eyebrow">Ways to play</span><h2 id="modes-h">Eight game modes</h2></div>
+    <div class="grid g2">
+      <div class="tile mode" style="--c:#ffc93c"><h3>Endless Flight</h3><p>Fly as far as you can. One bump and the flight is over.</p></div>
+      <div class="tile mode" style="--c:#22c1b0"><h3>Adventure</h3><p>Five handcrafted levels per world with checkpoints and stars.</p></div>
+      <div class="tile mode" style="--c:#ff6fa8"><h3>Time Attack</h3><p>Score as much as you can in 60 seconds; grab clocks for extra time.</p></div>
+      <div class="tile mode" style="--c:#ff5a5a"><h3>Survival</h3><p>Three hearts, rising difficulty and Healing Orbs to keep you flying.</p></div>
+      <div class="tile mode" style="--c:#ffb347"><h3>Treasure Hunt</h3><p>Chests and ancient relics hidden in daring spots.</p></div>
+      <div class="tile mode" style="--c:#b47cff"><h3>Boss Challenge</h3><p>Dodge a giant guardian's blasts and collect star shards to defeat it.</p></div>
+      <div class="tile mode" style="--c:#9fe8ff"><h3>Ghost Race</h3><p>Race your best flight's ghost on a fixed course. Pure skill.</p></div>
+      <div class="tile mode" style="--c:#7dff9b"><h3>Daily Challenge</h3><p>The same course and twist for everyone, every day.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="built-h">
+    <div class="sec-head"><span class="eyebrow">Behind the game</span><h2 id="built-h">What went into it</h2></div>
+    <div class="grid g3">
+      <div class="tile"><h3>Art drawn in code</h3><p>Creatures, worlds, obstacles and effects are painted procedurally, so the game stays light and sharp on every screen.</p></div>
+      <div class="tile"><h3>Music composed in code</h3><p>Each world has its own soundtrack, generated by a built-in composer.</p></div>
+      <div class="tile"><h3>Progression</h3><p>Player levels, creature evolution to Legendary, missions, achievements and a lore book.</p></div>
+      <div class="tile"><h3>Live features</h3><p>Daily login calendar, seasonal events and a daily challenge keep players coming back.</p></div>
+      <div class="tile"><h3>Wardrobe &amp; shop</h3><p>Cosmetics for every creature, plus a store ready for Google Play billing.</p></div>
+      <div class="tile"><h3>Built for families</h3><p>Gentle difficulty, every creature earnable through play, and a parental gate on purchases.</p></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div><h2>Want a game like Wingora?</h2><p>ZC Smart Digital designs and builds mobile games and apps, from the first idea to a store-ready build.</p></div>
+    <a class="btn btn-dark" href="/#contact">Talk to us</a>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">Wingora and its characters are original works &copy; ZC Smart Digital. Currently in testing on Android. · <a href="/">zcsmartdigital.com</a></div></footer>
+<script src="../_shared/demo-shell.js"></script>
+</body>
+</html>

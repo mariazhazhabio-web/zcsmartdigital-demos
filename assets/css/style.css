@@ -205,7 +205,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .orbit-arc-1 { stroke-dasharray: 900 400; animation: orbit-flow 9s linear infinite; }
 .orbit-arc-2 { stroke-dasharray: 500 600; animation: orbit-flow 13s linear infinite reverse; }
 @keyframes orbit-flow { to { stroke-dashoffset: -1300; } }
-.hero-portrait { position: relative; z-index: 2; width: 100%; height: auto; object-fit: contain; object-position: bottom right; max-height: clamp(400px, calc(100svh - var(--header-h) - 290px), 640px); margin-right: calc(-1 * clamp(1.1rem, 4.5vw, 5.5rem) - max(0px, (100vw - 1560px) / 2)); filter: drop-shadow(-10px 0 30px rgba(4, 16, 43, .45)); }
+.hero-portrait { position: relative; z-index: 2; width: 100%; height: auto; object-fit: contain; object-position: bottom right; max-height: clamp(400px, calc(100svh - var(--header-h) - 290px), 640px); margin-right: calc(-1 * clamp(.5rem, 1.6vw, 1.6rem));
+  /* Blend the portrait's baked-in backdrop into the hero: soft top, left and right edges (bottom already transparent). */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%), linear-gradient(to right, transparent 0%, #000 16%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 24%), linear-gradient(to right, transparent 0%, #000 16%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+  /* Nudge the figure right so it sits balanced between the globe and the right edge of the page. */
+  transform: translateX(clamp(28px, 3.6vw, 72px)); }
 
 /* Service strip (eight cards, full width below the portrait) */
 .service-strip { grid-area: strip; position: relative; z-index: 4; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(.55rem, .9vw, .95rem); margin: 0; padding-bottom: clamp(1.4rem, 2.4vw, 2rem); }
@@ -579,7 +586,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-title { padding-left: 0; }
   .hero-visual { height: clamp(360px, 92vw, 560px); justify-content: center; margin-top: 1rem; }
   .globe-wrap { width: min(92vw, 520px); right: auto; left: 50%; top: 2%; transform: translateX(-62%); }
-  .hero-portrait { width: auto; height: 100%; max-height: none; margin-right: -12vw; margin-left: auto; }
+  .hero-portrait { width: auto; height: 100%; max-height: none; margin-right: -4vw; margin-left: auto; transform: translateX(min(7vw, 28px)); }
   .service-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: -1rem; }
   .about-grid, .contact-grid, .book-card, .page-hero-grid, .two-col { grid-template-columns: 1fr; }
   .page-hero-icon { display: none; }

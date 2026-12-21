@@ -22,6 +22,7 @@ with sync_playwright() as pw:
     b = pw.chromium.launch(**({"executable_path": chrome} if chrome else {}))
     p = b.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
     p.goto(URL); p.wait_for_timeout(500)
+    p.wait_for_function("[...document.images].every(i => i.complete && i.naturalWidth > 0)")  # logo loaded before any frame
     p.evaluate("w => { WARP = w; }", meta.get("warp"))
     for i in range(int(round(FPS * DUR))):
         p.evaluate(f"render({i / FPS})")

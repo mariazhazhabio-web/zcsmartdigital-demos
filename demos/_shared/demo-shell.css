@@ -4,7 +4,8 @@
 .zc-shell a.zc-back{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;padding:.3rem .85rem;border-radius:999px;border:1px solid #D4A63A;color:#F5D27A;text-decoration:none;font-weight:700;white-space:nowrap}
 .zc-shell a.zc-back:hover{background:rgba(212,166,58,.18)}
 .zc-shell a.zc-back:focus-visible{outline:3px solid #F5D27A;outline-offset:2px}
-.zc-shell .zc-brand{font-weight:700;color:#fff;letter-spacing:.01em}
+.zc-shell .zc-brand{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;color:#fff;letter-spacing:.01em}
+.zc-shell .zc-brand::before{content:"";flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:url("zc-logo-64.png") center/contain no-repeat}
 .zc-shell .zc-brand b{color:#F5D27A}
 .zc-shell .zc-labels{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap}
 .zc-shell .zc-label{background:#D4A63A;color:#0B1F3A;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px}
