@@ -156,11 +156,11 @@ function scene5(t){ // 53.2–61.2 process
   s+='<div class="abs" style="left:0;width:1920px;top:850px;text-align:center;'+S(fade(t,59.4,59.9))+'"><span style="display:inline-block;padding:16px 34px;border-radius:999px;background:rgba(246,199,68,.12);border:2px solid #f6c744;color:#fbe17a;font-weight:700;font-size:32px">Clear communication at every step</span></div>';
   return s+'</div>';
 }
-function scene6(t){ // 61.2–68.2 local & international partner
+function scene6(t){ // 61.2–68.2 small & growing partner
   var o=fade(t,61.2,61.7,67.7,68.2); if(o<=0) return '';
   var chips=['Real Estate &amp; Property','Retail &amp; E-commerce','Professional Services','Education &amp; Coaching','Health &amp; Wellness','Hospitality &amp; Travel','Startups &amp; SMEs','International Businesses'];
   var s='<div style="'+S(o)+'">'+globe(520,480,330,t,.95);
-  s+='<div class="abs" style="left:980px;top:150px;width:820px"><div class="h1" style="font-size:64px"><span style="'+S(fade(t,61.5,62))+'">Local businesses.</span><br><span style="'+S(fade(t,62.6,63.1))+'">International brands.</span></div>'+
+  s+='<div class="abs" style="left:980px;top:150px;width:820px"><div class="h1" style="font-size:64px"><span style="'+S(fade(t,61.5,62))+'">Small businesses.</span><br><span style="'+S(fade(t,62.6,63.1))+'">Growing brands.</span></div>'+
      '<div style="font-weight:700;font-size:56px;margin-top:30px;'+S(fade(t,64.8,65.4))+'"><span class="gold">One dependable digital partner.</span></div>'+
      '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:40px">'+chips.map(function(c,i){var a=easeOut(prog(t,63.2+i*.22,63.6+i*.22));return '<span style="padding:12px 20px;border-radius:999px;background:rgba(30,123,255,.16);border:1px solid rgba(140,200,255,.35);color:#cfe0ff;font-size:24px;font-weight:600;'+S(a)+T(0,(1-a)*16)+'">'+c+'</span>';}).join('')+'</div></div>';
   return s+'</div>';
