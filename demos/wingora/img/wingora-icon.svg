@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Wingora app icon: original artwork (c) ZC Smart Digital -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1680"/>
+      <stop offset="0.6" stop-color="#7a3fc8"/>
+      <stop offset="1" stop-color="#f7a8c4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#ffe58a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffe58a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe58a"/>
+      <stop offset="1" stop-color="#ff9f1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="230" r="230" fill="url(#glow)"/>
+  <circle cx="392" cy="104" r="34" fill="#fff2c2"/>
+  <g fill="#fff6e0">
+    <path d="M96 120 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/>
+    <path d="M420 300 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/>
+    <path d="M140 400 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+  </g>
+  <!-- left wing -->
+  <path d="M250 270 C200 190 130 160 70 170 C110 190 120 210 118 228 C150 222 160 240 150 262 C185 250 210 262 214 292 Z"
+        fill="url(#wing)" stroke="#7a3a00" stroke-width="10" stroke-linejoin="round"/>
+  <!-- right wing -->
+  <path d="M262 270 C312 190 382 160 442 170 C402 190 392 210 394 228 C362 222 352 240 362 262 C327 250 302 262 298 292 Z"
+        fill="url(#wing)" stroke="#7a3a00" stroke-width="10" stroke-linejoin="round"/>
+  <!-- stylised W crest -->
+  <path d="M168 300 L206 420 L256 330 L306 420 L344 300"
+        fill="none" stroke="#2d1259" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M168 300 L206 420 L256 330 L306 420 L344 300"
+        fill="none" stroke="#ffc93c" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="262" r="22" fill="#22c1b0" stroke="#0d6f68" stroke-width="8"/>
+</svg>
