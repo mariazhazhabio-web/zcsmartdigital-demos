@@ -28,6 +28,7 @@ Write-Host "Prepared $($files.Count) files in .wrangler\site" -ForegroundColor C
 # 2. Upload to both workers.
 $message = (git log -1 --pretty=%s) 2>$null
 if (-not $message) { $message = "Site update" }
+$message = $message -replace '["`]', "'"
 foreach ($worker in @("blue-hill-dc43", "yellow-smoke-77ca")) {
     Write-Host "`n=== $worker ===" -ForegroundColor Cyan
     $wranglerArgs = @("--yes", "wrangler@4", "deploy", "--config", "deploy/$worker.jsonc", "--message", $message)

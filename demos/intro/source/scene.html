@@ -8,6 +8,7 @@
   Preview: open over http, press Space to play/pause, R to restart. Captions come from script.json.
   Brand: navy #04102b / #081a42, blue #1e7bff / #3aa0ff, gold gradient #fbe17a → #e9a42b, Poppins.
 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=block">
 <style>
   html,body{margin:0;background:#020920}
   #stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Poppins,"Segoe UI",Arial,sans-serif;color:#e8eefc;
@@ -107,7 +108,7 @@ function scene1(t){ // 0–9.8 a busy business
 function scene2(t){ // 9.8–15.3 brand reveal
   var o=fade(t,9.8,10.4,14.8,15.3); if(o<=0) return '';
   var ring=ease(prog(t,10,11.2)), m=easeOut(prog(t,10.3,11));
-  var tag=[['Smart Solutions',11.3],['Intelligent Automation',12.2],['Global Results',13.1]];
+  var tag=[['Smart Solutions',11.3],['Intelligent Automation',12.2],['Practical Results',13.1]];
   var s='<div class="abs" style="left:0;top:0;width:1920px;height:1080px;'+S(o)+'">';
   s+='<div class="abs" style="left:0;width:1920px;top:735px;text-align:center;font-size:42px;font-weight:600;color:#cfe0ff">';
   tag.forEach(function(w,i){ s+=(i?'<span style="color:#f6c744;margin:0 26px;'+S(fade(t,w[1],w[1]+.4))+'">&bull;</span>':'')+'<span style="display:inline-block;'+S(fade(t,w[1],w[1]+.4))+T(0,(1-easeOut(prog(t,w[1],w[1]+.5)))*20)+'">'+w[0]+'</span>'; });
@@ -155,7 +156,7 @@ function scene5(t){ // 53.2–61.2 process
   s+='<div class="abs" style="left:0;width:1920px;top:850px;text-align:center;'+S(fade(t,59.4,59.9))+'"><span style="display:inline-block;padding:16px 34px;border-radius:999px;background:rgba(246,199,68,.12);border:2px solid #f6c744;color:#fbe17a;font-weight:700;font-size:32px">Clear communication at every step</span></div>';
   return s+'</div>';
 }
-function scene6(t){ // 61.2–68.2 local & global partner
+function scene6(t){ // 61.2–68.2 local & international partner
   var o=fade(t,61.2,61.7,67.7,68.2); if(o<=0) return '';
   var chips=['Real Estate &amp; Property','Retail &amp; E-commerce','Professional Services','Education &amp; Coaching','Health &amp; Wellness','Hospitality &amp; Travel','Startups &amp; SMEs','International Businesses'];
   var s='<div style="'+S(o)+'">'+globe(520,480,330,t,.95);
@@ -171,7 +172,7 @@ function scene7(t){ // 68.2–75 call to action
     '<div class="h1" style="position:absolute;left:0;width:1920px;top:445px;font-size:86px">Let&rsquo;s plan your <span class="gold">next step.</span></div>'+
     '<div style="position:absolute;left:0;width:1920px;top:590px;'+S(b)+T(0,(1-b)*40,pulse)+'"><span class="btn"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14152b" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a Free Consultation</span></div>'+
     '<div style="position:absolute;left:0;width:1920px;top:760px;font-size:56px;font-weight:700;color:#fff;'+S(fade(t,70.2,70.9))+'">zcsmartdigital<span class="gold">.com</span></div>'+
-    '<div style="position:absolute;left:0;width:1920px;top:850px;font-size:30px;color:#a9b8d8;'+S(fade(t,71,71.6))+'">Smart Solutions &middot; Intelligent Automation &middot; Global Results</div></div>';
+    '<div style="position:absolute;left:0;width:1920px;top:850px;font-size:30px;color:#a9b8d8;'+S(fade(t,71,71.6))+'">Smart Solutions &middot; Intelligent Automation &middot; Practical Results</div></div>';
 }
 function logos(t,markO){
   var m=document.getElementById('logoMark'), b=document.getElementById('logoBig');
