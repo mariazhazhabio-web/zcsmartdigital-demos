@@ -1,6 +1,6 @@
 {
  "title": "ZC Smart Digital: Company Introduction",
- "duration_s": 71.67,
+ "duration_s": 70.4,
  "note": "Fitted to Mel's narration (ElevenLabs 'Mel - Warm & Conversational', natural pace, 0.4 s lead-in). 'warp' maps video time to the animation timeline.",
  "warp": [
   [
@@ -128,8 +128,8 @@
    68.4
   ],
   [
-   71.67,
-   75.0
+   70.4,
+   73.694
   ]
  ],
  "cues": [
